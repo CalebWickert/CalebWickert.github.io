@@ -488,6 +488,16 @@ function playUnits(ids, btn) {
   player.audio.onerror = function () { if (session !== player.session) return; player.idx++; step(); };
   step();
 }
+/* Playback belongs to the view it started in: closing the dropdown
+   that holds the playing control (a teaching section, or a home
+   Context, Introduction, or Sources dropdown) leaves that view, so
+   the audio stops and the control resets. The toggle event does
+   not bubble, so it is taken in the capture phase. */
+document.addEventListener("toggle", function (event) {
+  var det = event.target;
+  if (!det || det.tagName !== "DETAILS" || det.open) return;
+  if (player.btn && det.contains(player.btn)) stopPlayer();
+}, true);
 function refreshAudioControls() {
   var btns = document.querySelectorAll(".teach-play");
   for (var i = 0; i < btns.length; i++) {
