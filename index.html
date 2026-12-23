@@ -84,6 +84,31 @@
   }
   .banner-socials .dot { color: var(--gold); }
 
+  /* ---------- Verse ---------- */
+  .verse {
+    max-width: 640px;
+    margin: 0 auto 48px;
+    text-align: center;
+  }
+  .verse-text {
+    margin: 0 0 10px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.2rem;
+    line-height: 1.55;
+    color: var(--teal);
+  }
+  .verse-ref { margin: 0; font-size: 0.95rem; letter-spacing: 0.06em; }
+  .verse-ref a {
+    color: var(--gold-deep);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(217, 169, 79, 0.55);
+    padding-bottom: 1px;
+  }
+  .verse-ref a:hover, .verse-ref a:focus-visible {
+    color: var(--gold-deep);
+    border-bottom-color: var(--gold-deep);
+  }
+
   /* ---------- Layout ---------- */
   main {
     max-width: 860px;
@@ -188,6 +213,12 @@
 </header>
 
 <main>
+
+  <!-- ================= VERSE ================= -->
+  <div class="verse">
+    <p class="verse-text">He won't break a bruised reed. He won't quench a dimly burning wick. He will faithfully bring justice.</p>
+    <p class="verse-ref"><a href="https://bible.com/bible/206/isa.42.3.WEBUS" target="_blank" rel="noopener">Isaiah 42:3</a></p>
+  </div>
 
   <!-- ================= PURPOSE ================= -->
   <section aria-labelledby="purpose-heading">
