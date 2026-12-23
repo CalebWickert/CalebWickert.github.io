@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heaven &amp; Hell | Burning Wick Ministries</title>
+<meta name="description" content="A solo study of heaven and hell: what Scripture teaches about eternity, judgment, and glory, in seven parts, with the teaching, the Scriptures, and a video in every section.">
+<meta name="theme-color" content="#0f0f13">
+<link rel="icon" type="image/png" sizes="192x192" href="https://burningwickministries.org/learning-christian-doctrine/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="https://burningwickministries.org/learning-christian-doctrine/icon-512.png">
+<link rel="apple-touch-icon" href="https://burningwickministries.org/learning-christian-doctrine/apple-touch-icon.png">
+<meta property="og:title" content="Heaven &amp; Hell | Burning Wick Ministries">
+<meta property="og:description" content="A solo study of heaven and hell, in seven parts, drawn from Wayne Grudem and Randy Alcorn.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://burningwickministries.org/heaven-and-hell">
+<meta property="og:image" content="https://burningwickministries.org/learning-christian-doctrine/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Heaven &amp; Hell | Burning Wick Ministries">
+<meta name="twitter:description" content="A solo study of heaven and hell, in seven parts.">
+<meta name="twitter:image" content="https://burningwickministries.org/learning-christian-doctrine/icon-512.png">
+<style>
+  :root {
+    --bg: #0f0f13;
+    --surface: #1a1a21;
+    --surface-2: #23232d;
+    --surface-3: #2b2b36;
+    --line: #33333f;
+    --text: #f2f0ea;
+    --muted: #a9a7b0;
+    --faint: #7d7b88;
+    --accent: #d9a94f;
+    --accent-ink: #191204;
+    --radius: 16px;
+    --bottom-padding: 0px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: #08080b;
+    color: var(--text);
+    font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+  }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; min-height: 2.25rem; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .column {
+    max-width: 430px;
+    margin: 0 auto;
+    background: var(--bg);
+    min-height: 100vh;
+    position: relative;
+    box-shadow: 0 0 60px rgba(0,0,0,.6);
+  }
+  @media (min-width: 600px) {
+    .column { max-width: 720px; }
+    main { padding-left: 24px; padding-right: 24px; }
+    .sel-bar { width: min(720px, 100%); }
+  }
+  @media (min-width: 1024px) {
+    .column { max-width: 1080px; }
+    main { padding-left: 32px; padding-right: 32px; }
+    .sel-bar { width: min(1080px, 100%); }
+    .reading-col { max-width: 800px; margin-left: auto; margin-right: auto; }
+  }
+  main { padding: 16px 16px calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding))); }
+
+  /* ---------- Site strip ---------- */
+  .site-strip {
+    display: flex; align-items: center; gap: 10px;
+    padding: 4px 2px 14px; margin-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .site-strip a {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--text); text-decoration: none; font-weight: 700; font-size: 1rem;
+  }
+  .site-strip img { width: 34px; height: 34px; border-radius: 9px; display: block; }
+  .site-strip .ss-sub { color: var(--faint); font-size: .82rem; font-weight: 400; display: block; line-height: 1.25; }
+
+  .view { display: none; }
+  .view.active { display: block; }
+  .tag {
+    display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--accent);
+    border: 1px solid var(--accent); border-radius: 999px; padding: 3px 10px; margin-bottom: 12px;
+  }
+  h1.page { font-size: 1.45rem; margin: 0 0 4px; line-height: 1.25; }
+  .lede { color: var(--muted); margin: 0 0 18px; font-size: .98rem; }
+  h2.section { font-size: 1.05rem; margin: 22px 0 10px; }
+  .back-btn { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 600; padding: 6px 4px; margin-bottom: 8px; }
+  .next-btn {
+    display: flex; align-items: center; gap: 6px; margin: 20px 0 4px auto;
+    color: var(--accent); font-weight: 600; font-size: 1rem;
+    padding: 6px 4px; text-align: right;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
+  }
+  .card h3 { margin: 0 0 4px; font-size: 1.08rem; line-height: 1.3; }
+  .card p { margin: 0; color: var(--muted); font-size: .94rem; line-height: 1.65; }
+  .note-card p { color: #d8d5cd; font-size: 1rem; }
+  .note-card a { color: var(--accent); font-weight: 600; }
+  .prose p { margin: 0 0 14px; color: #d8d5cd; font-size: 1rem; line-height: 1.7; }
+  .prose p:last-child { margin-bottom: 0; }
+
+  /* ---------- Parts list ---------- */
+  .row-item {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 15px 16px; margin-bottom: 10px;
+    text-decoration: none; color: inherit;
+  }
+  .row-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .row-item .grow { flex: 1; min-width: 0; }
+  .row-item .r-title { font-weight: 700; font-size: 1rem; line-height: 1.3; }
+  .row-item .r-sub { color: var(--muted); font-size: .88rem; margin-top: 2px; display: block; }
+  .num-badge {
+    flex: 0 0 auto; width: 38px; height: 38px; border-radius: 12px;
+    background: var(--surface-3); color: var(--accent);
+    display: flex; align-items: center; justify-content: center; font-weight: 700;
+  }
+  .chev { color: var(--faint); font-size: 1.3rem; line-height: 1; padding-top: 2px; }
+
+  /* ---------- Teaching sections ---------- */
+  .sel-hint { color: var(--faint); font-size: .88rem; line-height: 1.55; margin: 0 0 16px; }
+  .heaven-sec { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+  .heaven-sec h3 { margin: 0 0 2px; font-size: 1.05rem; }
+  .heaven-sec .hs-sub { color: var(--accent); font-size: .9rem; font-weight: 600; margin: 0 0 10px; }
+  .heaven-sec p { margin: 0 0 12px; color: #d8d5cd; font-size: .98rem; line-height: 1.7; }
+  .heaven-sec p:last-of-type { margin-bottom: 0; }
+  .teach-head { display: flex; gap: 12px; align-items: flex-start; }
+  .teach-head .grow { flex: 1; min-width: 0; }
+  .teach-head h3 { margin: 0 0 2px; }
+  .play-btn {
+    flex: 0 0 auto; width: 42px; height: 42px; min-height: 42px; border-radius: 999px;
+    background: var(--accent); color: var(--accent-ink);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .play-btn svg { width: 18px; height: 18px; fill: currentColor; }
+  .play-btn:focus-visible, .verse-play:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* ---------- Video cards ---------- */
+  .video-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 14px; display: block; width: 100%; max-width: none; text-align: left; padding: 0; position: relative; }
+  .video-art {
+    position: relative; height: 104px;
+    background-color: #0b0e14;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .video-art .v-play {
+    width: 42px; height: 42px; border-radius: 999px; background: var(--accent); color: var(--accent-ink);
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0,0,0,.38);
+  }
+  .video-art .v-play svg { width: 18px; height: 18px; fill: currentColor; margin-left: 2px; }
+  .video-art .v-yt {
+    position: absolute; left: 10px; bottom: 9px; background: rgba(10,10,14,.82); color: #fff;
+    border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 3px 9px; font-size: .72rem; font-weight: 700; letter-spacing: .04em;
+  }
+  .video-card-body { padding: 11px 12px 13px; display: flex; flex-direction: column; min-height: 0; flex: 1; }
+  .video-card-body .p-name { font-weight: 700; font-size: .95rem; line-height: 1.3; display: block; white-space: nowrap; font-size: clamp(.78rem, 4.2vw, .95rem); }
+  .video-card-body .p-min { color: var(--muted); margin-top: 3px; line-height: 1.4; display: block; white-space: nowrap; font-size: clamp(.72rem, 3.6vw, .85rem); }
+  .a-foot { display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 10px; flex-wrap: wrap; }
+  .article-tag {
+    display: inline-block; background: var(--surface-3); color: var(--accent);
+    border-radius: 999px; padding: 3px 10px; font-size: clamp(.64rem, 3.4vw, .78rem); font-weight: 700; white-space: nowrap;
+  }
+  .play-label {
+    display: inline-block; background: var(--surface-3); color: var(--accent);
+    border-radius: 999px; padding: 3px 10px; font-size: clamp(.66rem, 3.4vw, .82rem); font-weight: 700; white-space: nowrap;
+  }
+
+  /* ---------- Scriptural references ---------- */
+  .refs-block { margin-bottom: 14px; }
+  .proof-line { margin: 12px 0 0; font-size: .98rem; line-height: 1.8; color: var(--muted); }
+  .proof-tag { font-size: .82rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--faint); margin-right: 7px; }
+  .ref-link {
+    min-height: 0; padding: 2px 1px; font-size: .98rem; font-weight: 600; color: var(--accent);
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  }
+  .ref-link.on { color: var(--text); text-decoration-thickness: 2px; }
+  .inline-verse {
+    display: none; position: relative; margin-top: 14px;
+    padding: 2px 40px 2px 14px; border-left: 2px solid var(--accent);
+  }
+  .inline-verse.open { display: block; }
+  .inline-verse .v-text { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 1.05rem; line-height: 1.65; }
+  .inline-verse .v-ref { display: block; margin-top: 5px; text-align: right; font-weight: 700; font-size: .82rem; color: var(--accent); }
+  .inline-verse .v-note { color: var(--muted); font-size: .95rem; margin-top: 5px; }
+  .x-btn {
+    position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; min-height: 32px;
+    border-radius: 999px; background: var(--surface-3); color: var(--text);
+    display: flex; align-items: center; justify-content: center; font-size: 1rem; line-height: 1;
+  }
+  .verse-play {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
+    border: 1px solid var(--accent); color: var(--accent); border-radius: 999px;
+    padding: 6px 13px; font-size: .88rem; font-weight: 700; min-height: 2.25rem;
+  }
+  .verse-play svg { width: 13px; height: 13px; fill: currentColor; }
+
+  /* ---------- Sentence selection ---------- */
+  .reading, .reading p, .prose, .prose p, .heaven-sec, .heaven-sec p {
+    -webkit-user-select: text; user-select: text; -webkit-touch-callout: default;
+  }
+  .sent { border-radius: 4px; cursor: pointer; -webkit-tap-highlight-color: rgba(217,169,79,.28); touch-action: manipulation; -webkit-user-select: text; user-select: text; }
+  .sent.is-selected {
+    background: rgba(217,169,79,.26);
+    text-decoration: underline dotted var(--accent) 2px; text-underline-offset: 4px;
+    box-shadow: inset 0 -2px 0 rgba(217,169,79,.55);
+  }
+  .sent:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sel-bar {
+    display: none; position: fixed; z-index: 60;
+    left: 50%; transform: translateX(-50%);
+    width: min(430px, 100%);
+    bottom: 0;
+    padding: 8px 10px calc(8px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding)));
+    background: rgba(15,15,19,.96); backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line);
+  }
+  .sel-bar.open { display: block; }
+  .sel-bar-row { display: flex; gap: 6px; align-items: stretch; }
+  .sel-action {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
+    padding: 8px 2px 7px; font-weight: 700; font-size: .78rem; line-height: 1.15; min-height: 3.4rem;
+    color: var(--text); text-align: center;
+  }
+  .sel-action svg { width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .sel-action:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sel-bar-close {
+    flex: 0 0 auto; width: 2.4rem; display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 1.05rem; border-radius: 12px;
+  }
+  .sel-bar-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .toast {
+    display: none; position: fixed; z-index: 90; left: 50%; transform: translateX(-50%);
+    width: min(398px, calc(100% - 32px));
+    bottom: calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding)));
+    background: var(--surface-3); border: 1px solid var(--line); color: var(--text);
+    border-radius: 12px; padding: 12px 16px; font-size: .93rem; text-align: center;
+  }
+  .toast.show { display: block; }
+  .page-foot {
+    margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
+    color: var(--faint); font-size: .85rem; text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="column">
+  <main>
+    <div class="site-strip">
+      <a href="/">
+        <img src="https://burningwickministries.org/learning-christian-doctrine/icon-192.png" alt="">
+        <span>Burning Wick Ministries<span class="ss-sub">burningwickministries.org</span></span>
+      </a>
+    </div>
+
+    <!-- ================= STUDY HOME ================= -->
+    <section class="view active" id="view-home">
+      <div class="reading-col">
+        <h1 class="page">Heaven &amp; Hell</h1>
+        <p class="lede">What Scripture teaches about eternity, judgment, and glory, in seven parts. Teaching drawn from Wayne Grudem and Randy Alcorn, with a teaching video in every section.</p>
+        <div class="card note-card">
+          <p>This page is a solo study of Heaven and Hell, complete in itself and given for focused reading. Readers who would like the larger resource it is drawn from, with daily devotion, the confessions and catechisms, historic sermons, and further studies, are welcome to visit <a href="https://burningwickministries.org/learning-christian-doctrine">the full study resource</a>.</p>
+        </div>
+        <h2 class="section">Context</h2>
+        <div class="prose"><p>The church has confessed the same last things from the beginning. The Apostles&rsquo; Creed ends with the resurrection of the body and the life everlasting, and the early church taught a conscious life after death: the souls of the righteous with Christ, awaiting the resurrection, and the souls of the wicked awaiting judgment. Heaven and hell were not late inventions; they stand in the Lord&rsquo;s own teaching and run through the church&rsquo;s confession in every century.</p>
+            <p>In the medieval centuries the church in the West added what Scripture does not teach: purgatory, a place of cleansing after death, and with it prayers and masses offered for the dead. The Reformers rejected both. Purgatory has no word of Scripture behind it and quietly denies that Christ&rsquo;s work is finished, and the Westminster Confession answers it directly: beside heaven and hell, for souls separated from their bodies, Scripture acknowledgeth none.</p>
+            <p>The same century argued over soul sleep, the teaching that the soul sleeps unconsciously until the resurrection. John Calvin&rsquo;s first theological work, the Psychopannychia, was written against it: the souls of believers live and are awake with Christ, and the souls of the wicked are awake in torment, each awaiting the last day.</p>
+            <p>The standing modern challenges are of the same kind. Annihilationism teaches that the wicked are finally destroyed out of existence rather than punished forever, and universalism teaches that every person will at last be saved; both are answered in this study from the words of Christ Himself. Against them stands the popular confusion Randy Alcorn writes against: heaven imagined as an endless, disembodied church service, which is not the heaven of Scripture at all.</p></div>
+        <h2 class="section">Introduction</h2>
+        <div class="prose"><p>This study is built from two teachers. Wayne Grudem&rsquo;s Bible Doctrine, the condensed edition of his Systematic Theology, supplies the doctrinal frame: what death is, the intermediate state, the resurrection of the body, the final judgment, heaven, and hell, each doctrine gathered from the whole of Scripture and stated carefully. Randy Alcorn&rsquo;s Heaven supplies the study&rsquo;s long look at the new earth: drawing on the same Scriptures, Alcorn argues that the final heaven is this creation redeemed, a physical world of resurrection life, work, culture, and unbroken fellowship with God.</p>
+            <p>What this study does with their teaching is simple to state. It takes from their sources and breaks the teaching into seven parts and twenty-one sections, so a reader can take it in piece by piece, with the Scripture anchors open beside it and a teaching video in every section. The words here are a doorway into their argument, not a replacement for it, and where the study summarizes, it says so.</p>
+            <p>We recommend the books themselves. A reader who wants the whole argument, with every text weighed and every objection answered, should read Heaven and Bible Doctrine. They are shelved under Resources, at the ministries and booksellers where they are sold.</p></div>
+        <h2 class="section">Parts</h2>
+        <div id="partsList"></div>
+        <div class="page-foot">Burning Wick Ministries &middot; &copy; 2026</div>
+      </div>
+    </section>
+
+    <!-- ================= ONE PART ================= -->
+    <section class="view" id="view-part">
+      <div class="reading-col">
+        <button class="back-btn" id="partBackBtn">&#8249; Heaven &amp; Hell</button>
+        <span class="tag" id="partTag">Part 1 of 7</span>
+        <h1 class="page" id="partTitle"></h1>
+        <p class="lede" id="partMeta"></p>
+        <div class="prose" id="partSummary"></div>
+        <p class="sel-hint">Tap a sentence to select it; tap another sentence to extend the selection, in this section or in another, and every group you select copies with its own citation. Or press and hold to select and copy the words yourself.</p>
+        <div id="partSections"></div>
+        <div class="card">
+          <h3>Closing prayer</h3>
+          <p id="partPrayer"></p>
+        </div>
+        <button class="next-btn" id="partNextBtn" style="display:none"></button>
+        <div class="page-foot">Burning Wick Ministries &middot; &copy; 2026</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Selection bar: the slim bottom bar, carrying only Copy. -->
+<div class="sel-bar" id="selBar" role="toolbar" aria-label="Selection actions">
+  <div class="sel-bar-row">
+    <button class="sel-action" id="selCopy"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button>
+    <button class="sel-bar-close" id="selClose" aria-label="Clear selection">&#10005;</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+var HEAVEN = [{"id":"foundations","num":1,"title":"Creation & the Fall","meta":"Foundations: embodiment, God’s original design, and why death and separation exist","summary":"Heaven and hell cannot be understood apart from the beginning. God made human beings in His image, embodied, for fellowship with Him in a good physical creation. Death, judgment, and separation were no part of that design. They entered through human rebellion. Redemption therefore does not discard the body or the earth. It restores what was lost and raises it higher.","anchors":[{"ref":"Genesis 1:27","text":"God created man in His own image. In God’s image He created him; male and female He created them.","note":"Human dignity and embodiment are created goods, not obstacles to spirituality."},{"ref":"Genesis 1:31","text":"God saw everything that He had made, and, behold, it was very good. There was evening and there was morning, a sixth day.","note":"The material world begins under God’s own verdict: very good."},{"ref":"Genesis 2:17","text":"but you shall not eat of the tree of the knowledge of good and evil; for in the day that you eat of it, you will surely die.”","note":"Death is announced as the consequence of disobedience, not as a natural feature of creation."},{"ref":"Romans 5:12","text":"Therefore, as sin entered into the world through one man, and death through sin, so death passed to all men because all sinned.","note":"Paul traces universal death back to Adam’s sin, the root from which judgment and hell grow."}],"teaching":[{"h":"The Image of God","sub":"Made embodied: body and soul together, by God’s design","who":"Grudem & Alcorn","p":["Grudem begins with a simple claim: a human being is a unity of body and soul, created by God and therefore good in both. The body is not a prison for the soul, nor a shell to be shed with relief. It is part of what it means to be human. This one conviction governs the whole study. If embodiment is God’s design, the final hope cannot be escape from the body. It must be the body’s resurrection.","Alcorn presses the same truth from the storyline of Scripture. Eden was a physical place: a garden with trees, rivers, food, work, and unashamed fellowship with God. Whatever heaven finally is, it must be at least as tangible as Eden, because God’s purpose in redemption is to restore His creation, not to abandon it for something less real."],"video":{"id":"84wQVW_U-1Y","title":"The Dignity of God’s Image Bearers","speaker":"Stephen Nichols","channel":"Ligonier Ministries"}},{"h":"The Fall","sub":"Why death and separation from God exist","who":"Grudem","p":["Grudem defines physical death as the separation of the soul from the body, and he roots it in the Fall. Adam’s disobedience brought guilt, corruption, and death to the whole human race. The curse also reached creation itself, which now groans under futility and decay (Romans 8:20 to 22). Death is therefore an enemy and an intruder. Scripture calls it “the last enemy that will be abolished” (1 Corinthians 15:26). It is not a friend to be romanticized, and it is not a doorway God originally intended.","This also explains why separation from God is the essence of hell. Human beings were made for communion with their Creator. Sin is rebellion against that communion, and its wages are death in every sense: physical, spiritual, and, apart from Christ, eternal."],"video":{"id":"ORdgBx-smuk","title":"The Temptation and Fall: Themes from Genesis","speaker":"R.C. Sproul","channel":"Ligonier Ministries"}},{"h":"Redemptive History","sub":"Creation, fall, redemption, restoration: the arc of the whole Bible","who":"Alcorn","p":["Alcorn reads the Bible as one continuous story in four movements: creation, fall, redemption, and restoration. Much confusion about heaven, he argues, comes from stopping the story at redemption, at forgiveness and escape, and never reaching restoration, where God renews the heavens and the earth and dwells with His people in a redeemed physical world.","Seen this way, the doctrines ahead are not disconnected topics. Death is the harvest of the Fall. The intermediate state is real but incomplete. The resurrection reverses the curse on the body. Judgment settles accounts. Hell is separation made final. The New Earth is Eden restored and glorified. The end of the Bible deliberately echoes its beginning: a garden city, a river, the tree of life, and God with His people."],"video":{"id":"qBgeJKyxhvA","title":"The End in Sight","speaker":"Derek Thomas","channel":"Ligonier Ministries"}}],"prayer":"Creator God, thank You for making me in Your image and for a world You called very good. Teach me to grieve death and sin as intruders, and to hope in Christ, who restores what the Fall destroyed. Amen."},{"id":"intermediate","num":2,"title":"Death & the Present Heaven","meta":"Physical death and the intermediate state: what happens immediately at death, and why soul sleep fails","summary":"At death the believer’s soul goes immediately and consciously into Christ’s presence, while the body rests in the grave awaiting resurrection. Alcorn calls the believer’s present dwelling with Christ the Present Heaven. The unbeliever’s soul enters conscious torment and awaits judgment. This intermediate state is real. For believers it is far better than earthly life. But it is not the final state, for God’s people still await resurrected bodies and a renewed earth.","anchors":[{"ref":"Luke 23:43","text":"Jesus said to him, “Assuredly I tell you, today you will be with me in Paradise.”","note":"“Today” and “with Me”: immediate, conscious fellowship with Christ at death."},{"ref":"Philippians 1:23","text":"But I am hard pressed between the two, having the desire to depart and be with Christ, which is far better.","note":"Paul expects departing this life to mean being with Christ, and he calls it far better, not unconscious waiting."},{"ref":"2 Corinthians 5:8","text":"We are courageous, I say, and are willing rather to be absent from the body and to be at home with the Lord.","note":"Absence from the body and presence with the Lord belong together for the believer."},{"ref":"Luke 16:22–23","text":"The beggar died, and he was carried away by the angels to Abraham’s bosom. The rich man also died and was buried. In Hades, he lifted up his eyes, being in torment, and saw Abraham far off, and Lazarus at his bosom.","note":"Both men are conscious after death, one comforted and one in torment, before the final judgment."},{"ref":"Hebrews 9:27","text":"Inasmuch as it is appointed for men to die once, and after this, judgement,","note":"Death comes once, and then judgment. Scripture leaves no room for reincarnation or a second chance after death."}],"teaching":[{"h":"At Death","sub":"What death is, and what happens immediately","who":"Grudem","p":["Grudem teaches that when a believer dies, the soul is made perfect in holiness and passes immediately into glory with Christ. The body, still united to Christ, rests in the grave until the resurrection. When an unbeliever dies, the soul enters torment and is kept for the judgment of the great day. In both cases the person remains conscious and aware. Death separates soul from body, but it does not extinguish the person.","He is careful about how much Scripture actually says. The intermediate state appears in glimpses: paradise, Abraham’s bosom, and souls under the altar crying, “How long, Master, the holy and true?” (Revelation 6:10). Grudem warns against building elaborate speculation where the Bible is restrained. What is clear is consciousness, fellowship or torment, and incompleteness, since even glorified souls await the resurrection of the body."],"video":{"id":"VHtH3Gd41OI","title":"“Never See Death” — Part One","speaker":"Alistair Begg","channel":"Truth For Life"}},{"h":"The Present Heaven","sub":"Real, but not the final heaven","who":"Alcorn","p":["Alcorn’s central distinction is between the Present Heaven, where believers go at death, and the eternal heaven of the new heavens and new earth after the resurrection. Most of what Scripture says about heaven as a place of joy, worship, recognition, and fellowship with Christ describes this present reality, and it is genuinely wonderful. But it is an intermediate chapter, not the end of the book.","He argues that the Present Heaven is a real place, not a state of mind. Christ is bodily present there. Angels and departed saints know and recognize one another, remember earthly life, express emotion, and long for justice and the consummation. Departed believers are not angels. They are not omnipresent, and they are not to be prayed to. They are with Christ, which is exactly why Paul could call departing “far better.”"],"video":{"id":"asY-zd9bQoM","title":"Since heaven is perfect, why do we need the new heavens and new earth?","speaker":"R.C. Sproul","channel":"Ligonier Ministries"}},{"h":"No Second Chances","sub":"Against soul sleep, purgatory, and second chances after death","who":"Grudem & Alcorn","p":["Both authors reject soul sleep, the idea that the dead lie unconscious until the resurrection. The thief on the cross is with Christ that very day. Paul expects to depart and be with Christ. The rich man and Lazarus are awake. The martyrs under the altar speak and are answered. When Scripture calls death a sleep, it describes the body’s appearance and rest, not the soul’s unconsciousness.","Grudem likewise rejects purgatory, since Christ’s work fully cleanses those who trust Him. Both authors also reject any second chance after death: “Behold, now is the acceptable time. Behold, now is the day of salvation” (2 Corinthians 6:2). What a person does with Christ in this life settles the state in which death finds him."],"video":{"id":"ai-giNdUr-A","title":"Does My Soul Sleep After Death?","speaker":"John Piper","channel":"Desiring God"}}],"prayer":"Lord Jesus, thank You that to depart is to be with You, which is far better. Comfort those who grieve, strengthen those who are dying, and keep me ready to meet You. Amen."},{"id":"resurrection","num":3,"title":"Christ’s Return & Resurrection","meta":"The Second Coming and the resurrection of the body: believers and unbelievers raised","summary":"Jesus Christ will return personally, visibly, and bodily. At His coming the dead will be raised. Believers receive immortal, glorified bodies like His own. Unbelievers rise to face judgment. Living believers are transformed. The resurrection is the hinge of Christian hope: it reverses the curse on the body and begins the renewal of all creation.","anchors":[{"ref":"Acts 1:11","text":"who also said, “You men of Galilee, why do you stand looking into the sky? This Jesus, who was received up from you into the sky, will come back in the same way as you saw Him going into the sky.”","note":"The same Jesus, returning in the same manner: personal, visible, bodily."},{"ref":"1 Thessalonians 4:16–17","text":"For the Lord Himself will descend from heaven with a shout, with the voice of the archangel and with God’s trumpet. The dead in Christ will rise first, then we who are alive, who are left, will be caught up together with them in the clouds to meet the Lord in the air. So we will be with the Lord forever.","note":"The dead in Christ rise first, and the living are caught up with them. Paul gives this teaching as comfort for the grieving."},{"ref":"1 Corinthians 15:42–44","text":"So also is the resurrection of the dead. The body is sown perishable; it is raised imperishable. It is sown in dishonour; it is raised in glory. It is sown in weakness; it is raised in power. It is sown a natural body; it is raised a spiritual body. There is a natural body and there is also a spiritual body.","note":"“Spiritual body” means a body fully animated by the Spirit. It is still a body, not a ghost."},{"ref":"John 5:28–29","text":"Don’t marvel at this, for the hour comes in which all who are in the tombs will hear His voice and will come out; those who have done good, to the resurrection of life; and those who have done evil, to the resurrection of judgement.","note":"Both resurrections are bodily. They differ in destiny, not in physicality."},{"ref":"Philippians 3:21","text":"who will change the body of our humiliation to be conformed to the body of His glory, according to the working by which He is able even to subject all things to Himself.","note":"Christ’s own glorified body is the pattern for ours."}],"teaching":[{"h":"The Second Coming","sub":"Christ returns personally, visibly, and suddenly","who":"Grudem","p":["Grudem gathers the New Testament teaching into a clear confession. Christ’s return will be personal: “the Lord Himself will descend from heaven” (1 Thessalonians 4:16). It will be visible: “every eye will see Him” (Revelation 1:7). It will be bodily, sudden, and glorious. Its time is unknown: “no one knows of that day and hour” (Matthew 24:36). Every attempt to set a date has failed, exactly as Jesus warned.","Christians who agree on the return itself differ on the sequence of end time events: the millennium, the timing of the church’s being caught up, and the order of judgments. Grudem lays out the historic views fairly while holding his own. Alcorn likewise keeps the focus where Scripture puts it. The shared core is certain: Jesus is coming back, the dead will rise, and judgment and renewal will follow."],"video":{"id":"5BOKQ6e-jyY","title":"The Return: What Did Jesus Do?","speaker":"R.C. Sproul","channel":"Ligonier Ministries"}},{"h":"The Resurrection Body","sub":"Continuity and transformation","who":"Grudem & Alcorn","p":["Paul’s seed analogy in 1 Corinthians 15 holds two truths together. There is real continuity: the body that is raised is this body, as the plant is the seed grown up. There is also real transformation: sown in corruption, raised in incorruption; sown in weakness, raised in power. The resurrection body will be immortal, glorious, and free from sin, pain, and decay, yet recognizably oneself.","Alcorn points to the risen Jesus as the pattern. He was recognizable to His friends. He bore His wounds. He could be touched, and He ate fish with His disciples. Yet He is no longer subject to death or ordinary limits. That is the template for our hope. We will not be less physical than we are now, but more fully alive: embodied people in an embodied world, exactly as God designed from the beginning."],"video":{"id":"FA7DQwtg4-I","title":"In the Likeness of His Resurrection — The Bodily Resurrection of the Believer","speaker":"Alistair Begg","channel":"Ligonier Ministries"}},{"h":"All Will Be Raised","sub":"Unbelievers raised for judgment, living believers transformed","who":"Grudem","p":["Scripture teaches a resurrection of the unjust as well as the just (Acts 24:15). Unbelievers are raised bodily to stand before God in judgment. Their resurrection is not to glory but to accountability. This underlines that the body matters in judgment as it did in life: deeds done in the body are answered for in the body (2 Corinthians 5:10).","Believers alive at Christ’s return will not die. They will be changed “in a moment, in the twinkling of an eye” (1 Corinthians 15:52), and will put on immortality. Then death itself, the last enemy, is destroyed, and the long groaning of creation gives way to glory."],"video":{"id":"SgbhDZRbgVA","title":"Man’s Last Day in God’s Court, Part 1","speaker":"John MacArthur","channel":"Grace to You"}}],"prayer":"Come, Lord Jesus. Thank You that death will not have the last word over my body, or over those I love in You. Keep me watchful, holy, and hopeful until You appear. Amen."},{"id":"judgment","num":4,"title":"The Final Judgment","meta":"The Great White Throne, God’s perfect justice, and the basis of judgment","summary":"God has appointed a day when every person, and the fallen angels, will stand before Christ in judgment. For unbelievers it is a judgment of condemnation according to their deeds. For believers it is different: they are already justified by faith and face no condemnation, so their works are evaluated for reward. The judgment vindicates God’s justice, exposes every secret, and settles every account forever.","anchors":[{"ref":"Revelation 20:11–12","text":"I saw a great white throne and Him who sat on it, from whose face the earth and the sky fled away. There was found no place for them. I saw the dead, the great and the small, standing before the throne, and they opened books. Another book was opened, which is the book of life. The dead were judged out of the things which were written in the books, according to their works.","note":"The Great White Throne: the books of deeds, and the book of life."},{"ref":"Matthew 25:31–32","text":"“But when the Son of Man comes in His glory, and all the holy angels with Him, then He will sit on the throne of His glory. Before Him all the nations will be gathered, and He will separate them one from another, as a shepherd separates the sheep from the goats.","note":"Christ Himself is the Judge, and the separation is final."},{"ref":"2 Corinthians 5:10","text":"For we must all be revealed before the judgement seat of Christ that each one may receive the things in the body according to what He has done, whether good or bad.","note":"“We must all appear”: believers included, though not for condemnation."},{"ref":"Romans 8:1","text":"There is therefore now no condemnation to those who are in Christ Jesus, who don’t walk according to the flesh, but according to the Spirit.","note":"The believer’s standing is settled at the cross. Judgment cannot reverse it."},{"ref":"Ecclesiastes 12:14","text":"For God will bring every work into judgement, with every hidden thing, whether it is good, or whether it is evil.","note":"Nothing hidden stays hidden: secrets, motives, and words included."}],"teaching":[{"h":"The Appointed Day","sub":"A certain day, and a righteous Judge","who":"Grudem","p":["Grudem presents the final judgment as a fixed appointment in God’s plan. God “has appointed a day in which He will judge the world in righteousness” (Acts 17:31), and the Judge is the Man He has ordained, Jesus Christ. The Father has committed all judgment to the Son. The Judge is therefore the same Jesus who died for sinners. No one will be able to say the Judge does not understand human weakness, and no one who rejected Him will be able to say mercy was never offered.","The judgment includes the fallen angels, kept in everlasting bonds “for the judgement of the great day” (Jude 6). Believers will in some way share in judging angels (1 Corinthians 6:3). The purposes of the day are plain: to display God’s justice and glory, to vindicate His people, to settle every wrong, and to bring history to its righteous conclusion."],"video":{"id":"TzEYP627G_0","title":"The Final Judgment: Renewing Your Mind","speaker":"R.C. Sproul","channel":"Renewing Your Mind"}},{"h":"The Basis of Judgment","sub":"Deeds, secrets, and words","who":"Grudem","p":["People are judged according to their works, not because works earn salvation, but because works reveal the heart. Deeds are the evidence of whether a person’s profession was real. Jesus warns that “every idle word that men speak, they will give account of it in the day of judgement” (Matthew 12:36), and hidden things and motives will be brought to light (1 Corinthians 4:5).","Scripture also teaches degrees of judgment. The servant who knew his master’s will and disobeyed is beaten with many stripes. The one who did not know is beaten with few (Luke 12:47 and 48). Greater light rejected brings greater accountability, which is why Jesus says it will be more tolerable for Sodom than for towns that saw His works and refused Him. God’s judgment is not a blunt instrument. It is perfectly proportioned."],"video":{"id":"bbsLD3XickA","title":"Man’s Last Day in God’s Court, Part 2","speaker":"John MacArthur","channel":"Grace to You"}},{"h":"Believers at the Judgment","sub":"Reward, not condemnation","who":"Grudem","p":["For those in Christ, the judgment seat is not a trial to decide heaven or hell. That verdict, “no condemnation,” has already been rendered through faith in Christ. It is an evaluation of a life’s works. Gold, silver, and precious stones endure the fire. Wood, hay, and stubble burn, and the builder suffers loss of reward, “but he himself will be saved, but as through fire” (1 Corinthians 3:15).","This should produce neither terror nor carelessness in believers, but sober joy. Everything done for Christ, even a cup of cold water given in His name, will be remembered and rewarded by a generous King."],"video":{"id":"xim2gaAjFtg","title":"Will Christians who have been forgiven answer for their sins in judgment?","speaker":"Sinclair Ferguson","channel":"Ligonier Ministries"}}],"prayer":"Righteous Judge, thank You that no wrong will be forgotten and no act of love for Christ will be lost. Search me now, forgive me in Christ, and make my works gold that endures the fire. Amen."},{"id":"hell","num":5,"title":"Hell","meta":"The doctrine of eternal punishment: conscious and just. Objections answered, and gospel urgency","summary":"Hell is the final, eternal state of conscious punishment and separation from God for those who reject Christ: the lake of fire, the second death. Scripture teaches it plainly, and Jesus teaches it most of all. Rightly held, this doctrine produces not cruelty or speculation but humility, grief, holiness, and urgent love for people who are perishing.","anchors":[{"ref":"Matthew 25:41","text":"Then He will say also to those on the left hand, ‘Depart from me, you cursed, into the eternal fire which is prepared for the devil and his angels;","note":"Hell was prepared for the devil and his angels. Human beings enter it by siding with rebellion."},{"ref":"Matthew 25:46","text":"These will go away into eternal punishment, but the righteous into eternal life.”","note":"The same word, eternal, measures both the punishment and the life."},{"ref":"Mark 9:48","text":"‘where their worm doesn’t die, and the fire is not quenched.’","note":"Jesus’ own warning, quoting Isaiah: unending, conscious ruin."},{"ref":"2 Thessalonians 1:9","text":"who will pay the penalty: eternal destruction from the face of the Lord and from the glory of His might,","note":"The heart of hell is exclusion from God’s gracious presence."},{"ref":"Revelation 20:14–15","text":"Death and Hades were thrown into the lake of fire. This is the second death, the lake of fire. If anyone was not found written in the book of life, he was cast into the lake of fire.","note":"The intermediate Hades gives way to the final lake of fire after judgment."},{"ref":"Ezekiel 33:11","text":"Tell them, ‘“As I live,” says the Lord GOD, “I have no pleasure in the death of the wicked, but that the wicked turn from his way and live. Turn, turn from your evil ways! For why will you die, house of Israel?”’","note":"God takes no pleasure in the death of the wicked. He pleads with them to turn."}],"teaching":[{"h":"Eternal Punishment","sub":"What Scripture teaches: eternal, conscious, and just","who":"Grudem","p":["Grudem’s case rests on the plain statements of Scripture, above all on the words of Jesus, who spoke of hell more than anyone else in the Bible. The punishment is conscious: weeping, gnashing of teeth, torment, memory, and regret. It is also eternal. In Matthew 25:46 the duration of the punishment and the duration of the life are stated in parallel, with the same word. If eternal life is unending, so is eternal punishment.","The imagery of fire, darkness, and the undying worm is imagery, but imagery of something real and worse than the picture, not less. Grudem notes the consistent biblical vocabulary: Gehenna, the lake of fire, the second death, everlasting destruction. He concludes that hell is the just, final, and irreversible consequence of unrepentant sin, with degrees of punishment proportioned to guilt."],"video":{"id":"AVzbh_dLq3s","title":"The Truth About Hell","speaker":"John MacArthur","channel":"Grace to You"}},{"h":"Objections Answered","sub":"Answering the common objections to Hell","who":"Grudem","p":["To the objection that eternal punishment is out of proportion to finite sins, Grudem replies that the gravity of sin is measured not only by its duration but by the majesty of the God against whom it is committed. He adds that those in hell do not repent there; they continue in the rebellion that placed them there. To annihilationism, the view that the wicked simply cease to exist, he points to the parallel of Matthew 25:46 and to the Bible’s language of ongoing torment. To universalism he points to the finality of judgment and to the fixed gulf of Luke 16:26, across which no one may pass.","None of this makes hell a doctrine to relish. Grudem insists that it be held with tears. It reveals the holiness of God, the horror of sin, and the wonder that Christ bore judgment in the place of sinners. The cross is unintelligible if there is nothing real to be saved from."],"video":{"id":"YsW3_5whBiY","title":"The Echo and the Insufficiency of Hell","speaker":"John Piper","channel":"Desiring God"}},{"h":"Separation from God","sub":"Choice, separation, and the character of God","who":"Alcorn","p":["Alcorn adds that hell is, at its core, separation from God: the loss of every good that flows from His presence, since every good gift comes from Him. People are not dragged to hell against a will that longs for God. In a sobering sense, God finally honors the choice of those who want nothing to do with Him, and gives them a world without His gracious presence.","He also corrects the cartoon picture. Satan is not hell’s ruler, torturing the damned for his pleasure. Hell is Satan’s punishment, not his kingdom. He will be tormented there, not enthroned. And God is not cruel in judging. He has provided, at infinite cost to Himself, the way of escape in Christ, and He pleads with sinners to take it."],"video":{"id":"ccw7rUEefCs","title":"The Reality of Hell: Things Unseen","speaker":"Sinclair Ferguson","channel":"Ligonier Ministries"}}],"prayer":"Holy God, I tremble at Your justice and marvel at Your mercy. Thank You that Christ bore judgment for sinners like me. Give me tears for the lost and boldness to point them to Him. Amen."},{"id":"new-earth","num":6,"title":"The New Earth","meta":"The new heavens and new earth: creation renewed, and continuity between this earth and the next","summary":"The final heaven is not an escape from earth. It is earth redeemed: new heavens and a new earth, a garden city where God dwells with His resurrected people, the curse is gone, and creation flourishes as it was meant to. There is deep continuity with this world, for it is this creation purified and glorified. There is also glorious discontinuity: no death, no sorrow, no sin, and no night.","anchors":[{"ref":"Isaiah 65:17","text":"“For, behold, I create new heavens and a new earth; and the former things will not be remembered, nor come into mind.","note":"God’s promise, centuries before Revelation: new heavens, new earth."},{"ref":"2 Peter 3:13","text":"But, according to His promise, we look for new heavens and a new earth, in which righteousness dwells.","note":"The defining feature of the new creation: righteousness at home there."},{"ref":"Revelation 21:1–4","text":"I saw a new heaven and a new earth, for the first heaven and the first earth have passed away, and the sea is no more. I saw the holy city, New Jerusalem, coming down out of heaven from God, prepared like a bride adorned for her husband. I heard a loud voice out of heaven saying, “Behold, God’s dwelling is with people; and He will dwell with them, and they will be His people, and God Himself will be with them as their God. He will wipe away every tear from their eyes. Death will be no more; neither will there be mourning, nor crying, nor pain any more. The first things have passed away.”","note":"Heaven comes down to earth. God dwells with His people, and every tear is wiped away."},{"ref":"Revelation 21:5","text":"He who sits on the throne said, “Behold, I am making all things new.” He said, “Write, for these words of God are faithful and true.”","note":"Not “I make all new things,” but “I make all things new”: renewal of what exists."},{"ref":"Romans 8:21","text":"that the creation itself also will be delivered from the bondage of decay into the liberty of the glory of the children of God.","note":"Creation itself is liberated, not discarded, when God’s children are glorified."}],"teaching":[{"h":"Renewal, Not Abandonment","sub":"Continuity between this earth and the next","who":"Alcorn","p":["Alcorn’s great theme is continuity. The God who made this earth, called it very good, and sent His Son to redeem it does not finally throw it away. As our resurrection bodies are these bodies transformed, so the New Earth is this earth purified and glorified. The fire of 2 Peter 3 is refining fire: it burns away corruption rather than annihilating creation, as the flood judged the old world while the same earth continued, washed clean.","This means the places, creatures, and cultures of earth are not meaningless. The nations bring their glory into the New Jerusalem (Revelation 21:24 to 26). The tree of life bears fruit for the healing of the nations. The river of life flows through the city. Eden is not merely restored but surpassed: a garden that has become a city, with God’s throne at its center."],"video":{"id":"sBtcEstHutw","title":"The City With No Temple","speaker":"Voddie Baucham","channel":"Grace Family Baptist Church"}},{"h":"Gone and Remaining","sub":"What will be gone, and what will remain","who":"Grudem & Alcorn","p":["Grudem emphasizes the negatives Scripture promises: no more death, mourning, crying, or pain; no curse; no night; nothing unclean; no sin. The whole apparatus of the Fall is dismantled. What remains is everything good, freed from corruption: bodies, food, fellowship, work, beauty, and above all the unveiled presence of God and the Lamb.","Alcorn fills in the picture from the whole Bible: feasting at Christ’s table, building and planting without futility, animals at peace, learning, exploring, and worship that is the atmosphere of life rather than an interruption to it. Where Scripture speaks plainly, both authors are confident. Where Alcorn looks beyond the text, to culture, technology, or geography, he labels it as sanctified imagination, not doctrine."],"video":{"id":"0ZjG7E_r0IM","title":"The Former Things Have Passed Away","speaker":"R.C. Sproul","channel":"Reformation Bible College"}},{"h":"Not Disembodied","sub":"Dismantling the myth of a bodiless heaven","who":"Alcorn","p":["Alcorn argues that much popular Christianity has absorbed a Platonic view: the physical is bad, the spiritual is good, and heaven is floating on clouds and strumming harps. That view owes more to Greek philosophy than to the Bible. It makes heaven sound boring and earth sound disposable, and it quietly undermines resurrection, care for creation, and hope.","The biblical picture is the opposite: a real earth, real bodies, real food, real work, real relationships, and a real city, all of it filled with God’s presence. Christians do not hope to become less human. They hope to become finally and fully human, as God intended in Eden and as Christ is in His resurrection."],"video":{"id":"uGEX6PZI2Ls","title":"The Truth about Heaven","speaker":"Randy Alcorn","channel":"Eternal Perspective Ministries"}}],"prayer":"Lord, You make all things new. Thank You that my future is not escape from Your creation but life in it, redeemed. Wipe away my tears in hope, and teach me to live as a citizen of the coming city. Amen."},{"id":"communion","num":7,"title":"Eternal Communion","meta":"Life and worship with God: seeing Christ face to face, redeemed relationships, work and rest, and living today in light of eternity","summary":"The heart of heaven is not a place or an activity but a Person: God Himself, seen face to face in Christ, forever. Around that center everything else flourishes: worship without weariness, relationships without sin or loss, work without futility, rest without end. And this future is meant to transform the present. Those who will live forever with God learn to live today in light of eternity.","anchors":[{"ref":"Revelation 22:3–5","text":"There will be no curse any more. The throne of God and of the Lamb will be in it, and His servants will serve Him. They will see His face, and His name will be on their foreheads. There will be no night, and they need no lamp light or sun light; for the Lord God will illuminate them. They will reign forever and ever.","note":"Service, sight, and reigning: “They will see His face.”"},{"ref":"1 Corinthians 13:12","text":"For now we see in a mirror, dimly, but then face to face. Now I know in part, but then I will know fully, even as I was also fully known.","note":"Knowledge and intimacy, now partial, will then be complete."},{"ref":"Psalm 16:11","text":"You will show me the path of life. In your presence is fullness of joy. In your right hand there are pleasures forever more.","note":"Fullness of joy and pleasures forevermore, in God’s presence."},{"ref":"Matthew 8:11","text":"I tell you that many will come from the east and the west, and will sit down with Abraham, Isaac, and Jacob in the Kingdom of Heaven,","note":"Recognizable people, a shared table, real fellowship across the ages."},{"ref":"Colossians 3:1–2","text":"If then you were raised together with Christ, seek the things that are above, where Christ is, seated on the right hand of God. Set your mind on the things that are above, not on the things that are on the earth.","note":"Eternity is a present orientation, not only a future destination."}],"teaching":[{"h":"Face to Face","sub":"Seeing Christ as He is, forever","who":"Grudem & Alcorn","p":["Both authors insist that the supreme joy of heaven is God Himself. Grudem describes the beatific vision, seeing God face to face in Christ, as the fulfillment of every human longing: perfect knowledge, perfect holiness, perfect fellowship, with no veil of sin or distance remaining. Alcorn adds that every other joy of heaven, its people, its place, its activities, is a stream from this fountain, and would be empty without it.","This is why heaven cannot be boring. Boredom comes from exhausting a finite thing, and God is infinite. Worship in heaven is not an endless church service to be endured. It is the glad, unwearying response of healed creatures to inexhaustible glory: “in Your presence is fullness of joy” (Psalm 16:11)."],"video":{"id":"SZ6bNi2ylDM","title":"What Will Heaven Be Like?: Things Unseen","speaker":"Sinclair Ferguson","channel":"Ligonier Ministries"}},{"h":"Life Together","sub":"Redeemed relationships, work, and rest","who":"Alcorn","p":["Alcorn argues from Scripture that we will know and be known. Moses and Elijah were recognizable at the Transfiguration. The saints sit down with Abraham, Isaac, and Jacob. Memory and identity persist, healed of pain. Relationships will be deeper, not thinner, for being free of sin. There is no marriage in the resurrection (Matthew 22:30), but that is not loss. It is fulfillment, since the reality to which marriage pointed, union with Christ, is fully present.","There will also be purposeful work: “His servants will serve Him” (Revelation 22:3). God’s people will build, plant, rule, create, and learn, without the curse of futility. Their rest will not be idleness but satisfied completion. Rewards and crowns, which believers cast before the throne, mean that faithfulness now echoes forever."],"video":{"id":"NQSgh_zFJTw","title":"The Sadducees’ Question (Part 2 of 2)","speaker":"Alistair Begg","channel":"Truth For Life"}},{"h":"Living for Eternity","sub":"Living today in light of what is coming","who":"Grudem & Alcorn","p":["Grudem closes his treatment of the last things where Scripture does: with application. Knowing that Christ will return and that judgment is certain produces holiness: “what kind of people ought you to be in holy living and godliness” (2 Peter 3:11). It produces comfort in suffering and urgency in evangelism. Alcorn’s whole book aims at the same end: an eternal perspective that loosens our grip on possessions, reframes suffering as “light affliction, which is for the moment” (2 Corinthians 4:17), and makes generosity rational.","Heaven and hell, rightly believed, do not make Christians escapists. They make them the most present, courageous, and loving people on earth, because they know how the story ends, and they know the One who ends it."],"video":{"id":"6w-jKcrou8c","title":"No Wasted Suffering","speaker":"John Piper","channel":"Desiring God"}}],"prayer":"Lord Jesus, You are the joy of heaven. Set my affection on things above. Loosen my grip on what will pass away, and make me faithful, generous, and hopeful until I see You face to face. Amen."}];
+var VERSE_UNIT = {"Genesis 1:27":"verse-genesis-1-27","Genesis 1:31":"verse-genesis-1-31","Genesis 2:17":"verse-genesis-2-17","Romans 5:12":"verse-romans-5-12","Luke 23:43":"verse-luke-23-43","Philippians 1:23":"verse-philippians-1-23","2 Corinthians 5:8":"verse-2-corinthians-5-8","Luke 16:22–23":null,"Hebrews 9:27":"verse-hebrews-9-27","Acts 1:11":"verse-acts-1-11","1 Thessalonians 4:16–17":null,"1 Corinthians 15:42–44":null,"John 5:28–29":null,"Philippians 3:21":"verse-philippians-3-21","Revelation 20:11–12":null,"Matthew 25:31–32":null,"2 Corinthians 5:10":null,"Romans 8:1":"verse-romans-8-1","Ecclesiastes 12:14":"verse-ecclesiastes-12-14","Matthew 25:41":"verse-matthew-25-41","Matthew 25:46":"verse-matthew-25-46","Mark 9:48":"verse-mark-9-48","2 Thessalonians 1:9":"verse-2-thessalonians-1-9","Revelation 20:14–15":null,"Ezekiel 33:11":null,"Isaiah 65:17":"verse-isaiah-65-17","2 Peter 3:13":"verse-2-peter-3-13","Revelation 21:1–4":null,"Revelation 21:5":"verse-revelation-21-5","Romans 8:21":"verse-romans-8-21","Revelation 22:3–5":null,"1 Corinthians 13:12":"verse-1-corinthians-13-12","Psalm 16:11":"verse-psalms-16-11","Matthew 8:11":"verse-matthew-8-11","Colossians 3:1–2":null};
+var FALLBACK_RECORDED = {"heaven-1-1":"samuel/heaven-1-1.mp3","heaven-1-2":"samuel/heaven-1-2.mp3","heaven-1-3":"samuel/heaven-1-3.mp3","heaven-2-1":"samuel/heaven-2-1.mp3","heaven-2-2":"samuel/heaven-2-2.mp3","heaven-2-3":"samuel/heaven-2-3.mp3","heaven-3-1":"samuel/heaven-3-1.mp3","heaven-3-2":"samuel/heaven-3-2.mp3","heaven-3-3":"samuel/heaven-3-3.mp3","heaven-4-1":"samuel/heaven-4-1.mp3","heaven-4-2":"samuel/heaven-4-2.mp3","heaven-4-3":"samuel/heaven-4-3.mp3","heaven-5-1":"samuel/heaven-5-1.mp3","heaven-5-2":"samuel/heaven-5-2.mp3","heaven-5-3":"samuel/heaven-5-3.mp3","heaven-6-1":"samuel/heaven-6-1.mp3","heaven-6-2":"samuel/heaven-6-2.mp3","heaven-6-3":"samuel/heaven-6-3.mp3","heaven-7-1":"samuel/heaven-7-1.mp3","heaven-7-2":"samuel/heaven-7-2.mp3","heaven-7-3":"samuel/heaven-7-3.mp3","verse-genesis-1-27":"samuel/verse-genesis-1-27.mp3","verse-genesis-1-31":"samuel/verse-genesis-1-31.mp3","verse-genesis-2-17":"samuel/verse-genesis-2-17.mp3","verse-romans-5-12":"samuel/verse-romans-5-12.mp3","verse-luke-23-43":"samuel/verse-luke-23-43.mp3","verse-philippians-1-23":"samuel/verse-philippians-1-23.mp3","verse-acts-1-11":"samuel/verse-acts-1-11.mp3","verse-philippians-3-21":"samuel/verse-philippians-3-21.mp3","verse-romans-8-1":"samuel/verse-romans-8-1.mp3","verse-ecclesiastes-12-14":"samuel/verse-ecclesiastes-12-14.mp3","verse-matthew-25-41":"samuel/verse-matthew-25-41.mp3","verse-2-thessalonians-1-9":"samuel/verse-2-thessalonians-1-9.mp3","verse-1-corinthians-13-12":"samuel/verse-1-corinthians-13-12.mp3","verse-psalms-16-11":"samuel/verse-psalms-16-11.mp3"};
+var PART_TAG = {"foundations":null,"intermediate":"Heaven","resurrection":"Heaven","judgment":"Heaven","hell":"Hell","new-earth":"Heaven","communion":"Heaven"};
+var BOOK_ABBR = {"Genesis":"Gen.","Exodus":"Exod.","Leviticus":"Lev.","Numbers":"Num.","Deuteronomy":"Deut.","Joshua":"Josh.","Judges":"Judg.","1 Samuel":"1 Sam.","2 Samuel":"2 Sam.","1 Kings":"1 Kings","2 Kings":"2 Kings","1 Chronicles":"1 Chron.","2 Chronicles":"2 Chron.","Nehemiah":"Neh.","Esther":"Esth.","Psalms":"Pss.","Psalm":"Ps.","Proverbs":"Prov.","Ecclesiastes":"Eccl.","Song of Songs":"Song","Isaiah":"Isa.","Jeremiah":"Jer.","Lamentations":"Lam.","Ezekiel":"Ezek.","Daniel":"Dan.","Hosea":"Hos.","Obadiah":"Obad.","Micah":"Mic.","Nahum":"Nah.","Habakkuk":"Hab.","Zephaniah":"Zeph.","Haggai":"Hag.","Zechariah":"Zech.","Malachi":"Mal.","Matthew":"Matt.","Romans":"Rom.","1 Corinthians":"1 Cor.","2 Corinthians":"2 Cor.","I Corinthians":"1 Cor.","II Corinthians":"2 Cor.","Galatians":"Gal.","Ephesians":"Eph.","Philippians":"Phil.","Colossians":"Col.","1 Thessalonians":"1 Thess.","2 Thessalonians":"2 Thess.","1 Timothy":"1 Tim.","2 Timothy":"2 Tim.","Philemon":"Phlm.","Hebrews":"Heb.","James":"Jas.","1 Peter":"1 Pet.","2 Peter":"2 Pet.","Revelation":"Rev."};
+
+function el(id) { return document.getElementById(id); }
+function escT(s) { return String(s == null ? "" : s); }
+
+/* ---------- Short references, as on the study page ---------- */
+var BOOK_KEYS = Object.keys(BOOK_ABBR).sort(function (a, b) { return b.length - a.length; });
+function shortRef(ref) {
+  ref = String(ref);
+  for (var i = 0; i < BOOK_KEYS.length; i++) {
+    var k = BOOK_KEYS[i];
+    if (ref.indexOf(k + " ") === 0) return BOOK_ABBR[k] + ref.slice(k.length);
+  }
+  return ref;
+}
+
+/* ---------- Toast ---------- */
+var toastTimer = null;
+function toast(msg) {
+  var t = el("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
+}
+
+/* ---------- Audio: the study's Samuel recordings ----------
+   Paths resolve through the same recorded manifest the study
+   page uses, fetched live from the study site on this domain,
+   so recordings finished later are honored here too. The
+   embedded fallback carries every recording that stands at
+   build time. A control whose recording does not stand is
+   simply not shown: nothing falls back to device speech. */
+var AUDIO_BASE = "https://cdn.jsdelivr.net/gh/CalebWickert/learning-christian-doctrine@audio/";
+var MANIFEST_URL = "/learning-christian-doctrine/assets/audio/recorded.json";
+var RECORDED = null;
+function recPath(id) {
+  if (!id) return null;
+  if (RECORDED && RECORDED[id] && RECORDED[id].samuel) return RECORDED[id].samuel;
+  if (FALLBACK_RECORDED[id]) return FALLBACK_RECORDED[id];
+  return null;
+}
+function loadManifest() {
+  if (!window.fetch) return;
+  fetch(MANIFEST_URL).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (j && j.recorded) { RECORDED = j.recorded; refreshAudioControls(); }
+  }).catch(function () { /* the embedded fallback stands */ });
+}
+
+var player = { audio: new Audio(), ids: null, idx: 0, btn: null, session: 0 };
+function setBtnIcon(btn, playing) {
+  if (!btn) return;
+  var p = btn.querySelector(".ic-play"), pa = btn.querySelector(".ic-pause");
+  if (p) p.style.display = playing ? "none" : "";
+  if (pa) pa.style.display = playing ? "" : "none";
+  btn.classList.toggle("playing", !!playing);
+}
+function resetBtn(btn) {
+  if (!btn) return;
+  setBtnIcon(btn, false);
+  var lbl = btn.getAttribute("data-play-label");
+  if (lbl) btn.setAttribute("aria-label", lbl);
+}
+function stopPlayer() {
+  player.session++;
+  try { player.audio.pause(); } catch (e) {}
+  if (player.btn) resetBtn(player.btn);
+  player.ids = null; player.btn = null; player.idx = 0;
+}
+function playUnits(ids, btn) {
+  /* Toggle: the same control pauses and resumes its own chain. */
+  if (player.btn === btn && player.ids) {
+    if (!player.audio.paused) {
+      player.audio.pause();
+      setBtnIcon(btn, false);
+      btn.setAttribute("aria-label", "Resume");
+    } else {
+      player.audio.play();
+      setBtnIcon(btn, true);
+      btn.setAttribute("aria-label", "Pause");
+    }
+    return;
+  }
+  stopPlayer();
+  var paths = [];
+  for (var i = 0; i < ids.length; i++) {
+    var p = recPath(ids[i]);
+    if (!p) return; /* a recording in the chain does not stand: stay silent */
+    paths.push(AUDIO_BASE + p);
+  }
+  var session = ++player.session;
+  player.ids = ids; player.btn = btn; player.idx = 0;
+  setBtnIcon(btn, true);
+  btn.setAttribute("aria-label", "Pause");
+  var step = function () {
+    if (session !== player.session) return;
+    if (player.idx >= paths.length) { stopPlayer(); return; }
+    player.audio.src = paths[player.idx];
+    player.audio.play();
+  };
+  player.audio.onended = function () { if (session !== player.session) return; player.idx++; step(); };
+  player.audio.onerror = function () { if (session !== player.session) return; player.idx++; step(); };
+  step();
+}
+function refreshAudioControls() {
+  var btns = document.querySelectorAll(".teach-play");
+  for (var i = 0; i < btns.length; i++) {
+    var u = btns[i].getAttribute("data-unit");
+    btns[i].style.display = recPath(u) ? "" : "none";
+  }
+  var blocks = document.querySelectorAll(".refs-block");
+  for (var b = 0; b < blocks.length; b++) syncVersesPlay(blocks[b]);
+}
+
+/* ---------- Sentence splitting, as on the study page ---------- */
+var SENT_ABBR = {"e.g":1,"i.e":1,"etc":1,"vs":1,"dr":1,"mr":1,"mrs":1,"st":1,"no":1,"cf":1,"rom":1,"gen":1,"ps":1,"cor":1,"tim":1,"pet":1,"heb":1,"rev":1,"matt":1,"isa":1,"jer":1,"deut":1,"prov":1,"eccl":1,"lev":1,"num":1,"exod":1,"thess":1,"phil":1,"col":1,"gal":1,"eph":1,"tit":1,"jas":1,"a.m":1,"p.m":1,"u.s":1};
+function splitSentences(text) {
+  var out = [], start = 0, i, j, k;
+  for (i = 0; i < text.length; i++) {
+    var c = text[i];
+    if (c !== "." && c !== "!" && c !== "?") continue;
+    j = i;
+    while (j + 1 < text.length && ".!?".indexOf(text[j + 1]) >= 0) j++;
+    k = j + 1;
+    while (k < text.length && "\"'\u201d\u2019)]".indexOf(text[k]) >= 0) k++;
+    if (k < text.length && !/\s/.test(text[k])) { i = j; continue; }
+    if (c === ".") {
+      var before = text.slice(start, i);
+      var m = before.match(/([A-Za-z][A-Za-z.]*)$/);
+      var w = m ? m[1].toLowerCase().replace(/\.$/, "") : "";
+      if (SENT_ABBR[w] || /^[a-z]$/.test(w)) { i = j; continue; }
+    }
+    var chunk = text.slice(start, k).replace(/\s+/g, " ").trim();
+    if (chunk) out.push(chunk);
+    start = k; i = k - 1;
+  }
+  var tail = text.slice(start).replace(/\s+/g, " ").trim();
+  if (tail) out.push(tail);
+  return out;
+}
+
+/* ---------- Selection state: one group per teaching section ---------- */
+var selGroups = {};   /* key -> {cite, sents:[el], paras:[[idx]], anchor, start, end} */
+var selOrder = [];    /* group keys in page order */
+function paintSelMarks() {
+  selOrder.forEach(function (key) {
+    var g = selGroups[key]; if (!g) return;
+    g.sents.forEach(function (s, ix) {
+      var on = g.start != null && ix >= g.start && ix <= g.end;
+      s.classList.toggle("is-selected", !!on);
+    });
+  });
+  var any = selOrder.some(function (key) { var g = selGroups[key]; return g && g.start != null; });
+  el("selBar").classList.toggle("open", any);
+}
+function clearSelection() {
+  selOrder.forEach(function (key) {
+    var g = selGroups[key]; if (!g) return;
+    g.anchor = null; g.start = null; g.end = null;
+  });
+  paintSelMarks();
+}
+function onSentenceTap(key, idx) {
+  var g = selGroups[key]; if (!g) return;
+  if (g.anchor == null) {
+    if (g.start != null && idx === g.start && idx === g.end) {
+      /* Tapping the one selected sentence clears the group. */
+      g.start = null; g.end = null;
+    } else {
+      /* A fresh tap anchors a new group, replacing any finished one. */
+      g.anchor = idx; g.start = idx; g.end = idx;
+    }
+  } else if (idx === g.anchor && g.start === g.end) {
+    g.anchor = null; g.start = null; g.end = null;
+  } else {
+    g.start = Math.min(g.anchor, idx);
+    g.end = Math.max(g.anchor, idx);
+    g.anchor = null;
+  }
+  paintSelMarks();
+}
+function copyTextToClipboard(text, done) {
+  function fallback() {
+    var ok = false;
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "0"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+    } catch (e) { ok = false; }
+    done(ok);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+  } else fallback();
+}
+el("selClose").addEventListener("click", clearSelection);
+el("selCopy").addEventListener("click", function () {
+  var parts = [];
+  selOrder.forEach(function (key) {
+    var g = selGroups[key];
+    if (!g || g.start == null) return;
+    var paraTexts = [];
+    g.paras.forEach(function (para) {
+      var picked = [];
+      para.forEach(function (ix) {
+        if (ix >= g.start && ix <= g.end) picked.push(g.sents[ix].textContent);
+      });
+      if (picked.length) paraTexts.push(picked.join(" "));
+    });
+    if (paraTexts.length) parts.push({ body: paraTexts.join("\n\n"), cite: g.cite });
+  });
+  if (!parts.length) return;
+  var payload = parts.map(function (p) { return p.body + "\n\u2014 " + p.cite; }).join("\n\n");
+  var label = parts.length === 1 ? parts[0].cite : (parts.length + " groups, each cited");
+  copyTextToClipboard(payload, function (ok) {
+    if (ok) { toast("Copied: " + label); clearSelection(); }
+    else toast("Copy was blocked here. Press and hold the text to copy it yourself.");
+  });
+});
+
+/* ---------- Parts list ---------- */
+function showView(name) {
+  stopPlayer();
+  clearSelection();
+  el("view-home").classList.toggle("active", name === "home");
+  el("view-part").classList.toggle("active", name === "part");
+  window.scrollTo(0, 0);
+}
+function renderParts() {
+  var wrap = el("partsList");
+  wrap.innerHTML = "";
+  HEAVEN.forEach(function (part) {
+    var b = document.createElement("button");
+    b.className = "row-item";
+    b.innerHTML = '<span class="num-badge"></span><span class="grow"><span class="r-title"></span><span class="r-sub"></span></span><span class="chev">&#8250;</span>';
+    b.querySelector(".num-badge").textContent = String(part.num);
+    b.querySelector(".r-title").textContent = "Part " + part.num + ", " + part.title;
+    b.querySelector(".r-sub").textContent = part.meta;
+    b.addEventListener("click", function () { openPart(part.id); });
+    wrap.appendChild(b);
+  });
+}
+el("partBackBtn").addEventListener("click", function () { showView("home"); });
+
+/* ---------- One part ---------- */
+var heavenAnchorMap = {};
+function sectionAnchors(part, idx, count) {
+  var total = part.anchors.length;
+  var base = Math.floor(total / count), rem = total % count;
+  var start = 0;
+  for (var s = 0; s < idx; s++) start += base + (s < rem ? 1 : 0);
+  return part.anchors.slice(start, start + base + (idx < rem ? 1 : 0));
+}
+function heavenRefPanel(a) {
+  var panel = document.createElement("div");
+  panel.className = "inline-verse open";
+  panel.setAttribute("data-hpanel-ref", a.ref);
+  var xb = document.createElement("button");
+  xb.className = "x-btn";
+  xb.setAttribute("data-hclose", a.ref);
+  xb.setAttribute("aria-label", "Close verse");
+  xb.innerHTML = "&#10005;";
+  panel.appendChild(xb);
+  var vt = document.createElement("div");
+  vt.className = "v-text";
+  vt.textContent = "\u201C" + a.text + "\u201D";
+  panel.appendChild(vt);
+  var vr = document.createElement("div");
+  vr.className = "v-ref";
+  vr.textContent = shortRef(a.ref) + ", World English Bible";
+  panel.appendChild(vr);
+  if (a.note) {
+    var vn = document.createElement("div");
+    vn.className = "v-note";
+    vn.textContent = a.note;
+    panel.appendChild(vn);
+  }
+  return panel;
+}
+function versesPlayControl() {
+  var vp = document.createElement("button");
+  vp.className = "verse-play verses-play-all";
+  vp.setAttribute("aria-label", "Listen to the open verses");
+  vp.setAttribute("data-play-label", "Listen to the open verses");
+  vp.innerHTML = '<svg viewBox="0 0 24 24"><path class="ic-play" d="M7 4l13 8-13 8z"/><path class="ic-pause" d="M6 4h4v16H6zM14 4h4v16h-4z" style="display:none"/></svg><span>Listen to the open verses</span>';
+  return vp;
+}
+/* The open verses play only when every one of them has its
+   Samuel recording standing in the manifest; otherwise the
+   control is not offered at all. */
+function syncVersesPlay(block) {
+  if (!block) return;
+  var wrap = block.querySelector(".href-panels");
+  if (!wrap) return;
+  var control = wrap.querySelector(".verses-play-all");
+  var panels = wrap.querySelectorAll("[data-hpanel-ref]");
+  var ok = panels.length > 0;
+  for (var i = 0; i < panels.length; i++) {
+    var ref = panels[i].getAttribute("data-hpanel-ref");
+    if (!recPath(VERSE_UNIT[ref])) { ok = false; break; }
+  }
+  if (!ok) {
+    if (control) { if (player.btn === control) stopPlayer(); control.remove(); }
+    return;
+  }
+  if (!control) control = versesPlayControl();
+  if (panels[0] && control !== panels[0].previousSibling) wrap.insertBefore(control, panels[0]);
+}
+function applyVideoArt(elm, videoId) {
+  if (!elm || !videoId) return;
+  var yt = "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg";
+  var local = "/learning-christian-doctrine/assets/heaven/assets/thumbs/" + videoId + ".jpg";
+  var paint = function (url) {
+    elm.style.backgroundImage = "linear-gradient(rgba(8,10,16,.22), rgba(8,10,16,.45)), url(" + url + ")";
+    elm.style.backgroundSize = "contain";
+    elm.style.backgroundPosition = "center";
+    elm.style.backgroundRepeat = "no-repeat";
+    elm.style.backgroundColor = "#0b0e14";
+  };
+  var probe = new Image();
+  probe.onload = function () { paint(yt); };
+  probe.onerror = function () {
+    var probe2 = new Image();
+    probe2.onload = function () { paint(local); };
+    probe2.src = local;
+  };
+  probe.src = yt;
+}
+function openPart(id) {
+  var part = null, partIx = -1;
+  HEAVEN.forEach(function (p, ix) { if (p.id === id) { part = p; partIx = ix; } });
+  if (!part) return;
+  stopPlayer();
+  clearSelection();
+  selGroups = {}; selOrder = [];
+  el("partTag").textContent = "Part " + part.num + " of 7";
+  el("partTitle").textContent = part.title;
+  el("partMeta").textContent = part.meta;
+  el("partSummary").innerHTML = "";
+  var sp = document.createElement("p");
+  sp.textContent = part.summary;
+  el("partSummary").appendChild(sp);
+  heavenAnchorMap = {};
+  part.anchors.forEach(function (a) { heavenAnchorMap[a.ref] = a; });
+  var secs = el("partSections");
+  secs.innerHTML = "";
+  part.teaching.forEach(function (t, i) {
+    var teachHead = document.createElement("h2");
+    teachHead.className = "section";
+    teachHead.textContent = "Teaching";
+    secs.appendChild(teachHead);
+    var sec = document.createElement("div");
+    sec.className = "heaven-sec";
+    var head = document.createElement("div");
+    head.className = "teach-head";
+    var grow = document.createElement("div");
+    grow.className = "grow";
+    var h = document.createElement("h3");
+    h.textContent = (i + 1) + ". " + t.h;
+    grow.appendChild(h);
+    var sub = document.createElement("p");
+    sub.className = "hs-sub";
+    sub.textContent = t.sub;
+    grow.appendChild(sub);
+    head.appendChild(grow);
+    var play = document.createElement("button");
+    play.className = "play-btn teach-play";
+    play.setAttribute("data-unit", "heaven-" + part.num + "-" + (i + 1));
+    play.setAttribute("aria-label", "Listen to this teaching");
+    play.setAttribute("data-play-label", "Listen to this teaching");
+    play.innerHTML = '<svg viewBox="0 0 24 24"><path class="ic-play" d="M7 4l13 8-13 8z"/><path class="ic-pause" d="M6 4h4v16H6zM14 4h4v16h-4z" style="display:none"/></svg>';
+    if (!recPath(play.getAttribute("data-unit"))) play.style.display = "none";
+    head.appendChild(play);
+    sec.appendChild(head);
+    /* Teaching paragraphs, segmented into tappable sentences. */
+    var key = "heaven-" + part.id + "-" + (i + 1);
+    var group = { cite: "Heaven & Hell: Part " + part.num + " - \u00A7" + (i + 1), sents: [], paras: [], anchor: null, start: null, end: null };
+    t.p.forEach(function (para) {
+      var p = document.createElement("p");
+      var paraIdxs = [];
+      splitSentences(para).forEach(function (sent) {
+        var span = document.createElement("span");
+        span.className = "sent";
+        span.setAttribute("tabindex", "0");
+        span.setAttribute("data-sent-key", key);
+        span.setAttribute("data-sent-idx", String(group.sents.length));
+        span.textContent = sent;
+        p.appendChild(span);
+        p.appendChild(document.createTextNode(" "));
+        paraIdxs.push(group.sents.length);
+        group.sents.push(span);
+      });
+      group.paras.push(paraIdxs);
+      sec.appendChild(p);
+    });
+    selGroups[key] = group;
+    selOrder.push(key);
+    if (t.video) {
+      var vcard = document.createElement("button");
+      vcard.type = "button";
+      vcard.className = "video-card heaven-video-card";
+      vcard.innerHTML = '<span class="video-art"><span class="v-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span><span class="v-yt">YouTube</span></span><span class="video-card-body"><span class="p-name"></span><span class="p-min"></span><span class="a-foot"><span class="article-tag"></span><span class="play-label">Watch on YouTube</span></span></span>';
+      applyVideoArt(vcard.querySelector(".video-art"), t.video.id);
+      var htag = vcard.querySelector(".article-tag");
+      var tagText = PART_TAG[part.id];
+      if (tagText) htag.textContent = tagText; else htag.style.display = "none";
+      vcard.querySelector(".p-name").textContent = t.video.title;
+      vcard.querySelector(".p-min").textContent = t.video.speaker + " \u00B7 " + t.video.channel;
+      (function (vid) {
+        vcard.addEventListener("click", function () { window.open("https://www.youtube.com/watch?v=" + vid, "_blank", "noopener"); });
+      })(t.video.id);
+      sec.appendChild(vcard);
+    }
+    secs.appendChild(sec);
+    var refs = sectionAnchors(part, i, part.teaching.length);
+    if (refs.length) {
+      var refHead = document.createElement("h2");
+      refHead.className = "section";
+      refHead.textContent = "Scriptural References";
+      secs.appendChild(refHead);
+      var block = document.createElement("div");
+      block.className = "refs-block";
+      var line = document.createElement("p");
+      line.className = "proof-line";
+      line.style.marginTop = "0";
+      var tag = document.createElement("span");
+      tag.className = "proof-tag";
+      tag.textContent = "Proof texts:";
+      line.appendChild(tag);
+      refs.forEach(function (a, ri) {
+        if (ri > 0) line.appendChild(document.createTextNode(", "));
+        var link = document.createElement("button");
+        link.className = "ref-link";
+        link.setAttribute("data-href", a.ref);
+        link.textContent = shortRef(a.ref);
+        line.appendChild(link);
+      });
+      block.appendChild(line);
+      var panels = document.createElement("div");
+      panels.className = "href-panels";
+      block.appendChild(panels);
+      secs.appendChild(block);
+    }
+  });
+  el("partPrayer").textContent = part.prayer;
+  var nb = el("partNextBtn");
+  if (partIx >= 0 && partIx < HEAVEN.length - 1) {
+    var np = HEAVEN[partIx + 1];
+    nb.textContent = "Part " + np.num + ", " + np.title + " \u203A";
+    nb.setAttribute("aria-label", "Next part, Part " + np.num + ", " + np.title);
+    nb.style.display = "";
+    nb.onclick = function () { openPart(np.id); };
+  } else {
+    nb.style.display = "none";
+    nb.onclick = null;
+  }
+  showView("part");
+}
+
+/* ---------- Part view events (delegated, as on the study page) ---------- */
+el("partSections").addEventListener("click", function (event) {
+  var sent = event.target.closest(".sent");
+  if (sent) {
+    onSentenceTap(sent.getAttribute("data-sent-key"), parseInt(sent.getAttribute("data-sent-idx"), 10));
+    return;
+  }
+  var tp = event.target.closest(".teach-play");
+  if (tp) { playUnits([tp.getAttribute("data-unit")], tp); return; }
+  var vp = event.target.closest(".verse-play");
+  if (vp) {
+    var block0 = vp.closest(".refs-block");
+    var panels0 = block0 ? block0.querySelectorAll("[data-hpanel-ref]") : [];
+    var ids = [];
+    for (var vi = 0; vi < panels0.length; vi++) ids.push(VERSE_UNIT[panels0[vi].getAttribute("data-hpanel-ref")]);
+    playUnits(ids, vp);
+    return;
+  }
+  var closer = event.target.closest("[data-hclose]");
+  if (closer) {
+    var r = closer.getAttribute("data-hclose");
+    var block1 = closer.closest(".refs-block");
+    var panel = closer.closest("[data-hpanel-ref]");
+    if (panel) panel.remove();
+    if (block1) {
+      var chipOff = block1.querySelector('.ref-link[data-href="' + r + '"]');
+      if (chipOff) chipOff.classList.remove("on");
+      syncVersesPlay(block1);
+    }
+    return;
+  }
+  var chip = event.target.closest(".ref-link[data-href]");
+  if (!chip) return;
+  var ref = chip.getAttribute("data-href");
+  var blockEl = chip.closest(".refs-block");
+  if (!blockEl) return;
+  var wrap = blockEl.querySelector(".href-panels");
+  var existing = wrap.querySelector('[data-hpanel-ref="' + ref + '"]');
+  if (existing) {
+    existing.remove();
+    chip.classList.remove("on");
+    syncVersesPlay(blockEl);
+    return;
+  }
+  var a = heavenAnchorMap[ref];
+  if (!a) return;
+  chip.classList.add("on");
+  wrap.appendChild(heavenRefPanel(a));
+  syncVersesPlay(blockEl);
+});
+el("partSections").addEventListener("keydown", function (event) {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  var sent = event.target.closest(".sent");
+  if (!sent) return;
+  event.preventDefault();
+  onSentenceTap(sent.getAttribute("data-sent-key"), parseInt(sent.getAttribute("data-sent-idx"), 10));
+});
+
+renderParts();
+loadManifest();
+</script>
+</body>
+</html>
