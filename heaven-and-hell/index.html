@@ -103,6 +103,19 @@
   .card p { margin: 0; color: var(--muted); font-size: .94rem; line-height: 1.65; }
   .note-card p { color: #d8d5cd; font-size: 1rem; }
   .note-card a { color: var(--accent); font-weight: 600; }
+  .intro-card .lede { font-size: .98rem; margin-bottom: 12px; }
+  .intro-card .note-text { color: #d8d5cd; font-size: 1rem; line-height: 1.65; margin: 0; }
+  .intro-card a { color: var(--accent); font-weight: 600; }
+  .drop-sec { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 14px; }
+  .drop-sec summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 15px 16px; }
+  .drop-sec summary::-webkit-details-marker { display: none; }
+  .drop-sec summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .drop-sec summary .grow { flex: 1; min-width: 0; }
+  .drop-sec .d-title { display: block; font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
+  .drop-sec .d-sum { display: block; color: var(--muted); font-size: .9rem; line-height: 1.45; margin-top: 2px; }
+  .drop-sec .chev { transition: transform .2s ease; }
+  .drop-sec[open ] .chev { transform: rotate(90deg); }
+  .drop-sec .prose { padding: 0 16px 16px; }
   .prose p { margin: 0 0 14px; color: #d8d5cd; font-size: 1rem; line-height: 1.7; }
   .prose p:last-child { margin-bottom: 0; }
 
@@ -263,20 +276,24 @@
     <!-- ================= STUDY HOME ================= -->
     <section class="view active" id="view-home">
       <div class="reading-col">
-        <h1 class="page">Heaven &amp; Hell</h1>
-        <p class="lede">What Scripture teaches about eternity, judgment, and glory, in seven parts. Teaching drawn from Wayne Grudem and Randy Alcorn, with a teaching video in every section.</p>
-        <div class="card note-card">
-          <p>This page is a solo study of Heaven and Hell, complete in itself and given for focused reading. Readers who would like the larger resource it is drawn from, with daily devotion, the confessions and catechisms, historic sermons, and further studies, are welcome to visit <a href="https://burningwickministries.org/learning-christian-doctrine">the full study resource</a>.</p>
+        <div class="card intro-card">
+          <h1 class="page">Heaven &amp; Hell</h1>
+          <p class="lede">What Scripture teaches about eternity, judgment, and glory, in seven parts. Teaching drawn from Wayne Grudem and Randy Alcorn, with a teaching video in every section.</p>
+          <p class="note-text">This page is a solo study of Heaven and Hell, complete in itself and given for focused reading. Readers who would like the larger resource it is drawn from, with daily devotion, the confessions and catechisms, historic sermons, and further studies, are welcome to visit <a href="https://burningwickministries.org/learning-christian-doctrine">the full study resource</a>.</p>
         </div>
-        <h2 class="section">Context</h2>
+        <details class="drop-sec">
+          <summary><span class="grow"><span class="d-title">Context</span><span class="d-sum">The church has confessed the same last things in every century, and this section traces that confession through the disputes over purgatory and soul sleep and the modern denials this study answers.</span></span><span class="chev" aria-hidden="true">&#8250;</span></summary>
         <div class="prose"><p>The church has confessed the same last things from the beginning. The Apostles&rsquo; Creed ends with the resurrection of the body and the life everlasting, and the early church taught a conscious life after death: the souls of the righteous with Christ, awaiting the resurrection, and the souls of the wicked awaiting judgment. Heaven and hell were not late inventions; they stand in the Lord&rsquo;s own teaching and run through the church&rsquo;s confession in every century.</p>
             <p>In the medieval centuries the church in the West added what Scripture does not teach: purgatory, a place of cleansing after death, and with it prayers and masses offered for the dead. The Reformers rejected both. Purgatory has no word of Scripture behind it and quietly denies that Christ&rsquo;s work is finished, and the Westminster Confession answers it directly: beside heaven and hell, for souls separated from their bodies, Scripture acknowledgeth none.</p>
             <p>The same century argued over soul sleep, the teaching that the soul sleeps unconsciously until the resurrection. John Calvin&rsquo;s first theological work, the Psychopannychia, was written against it: the souls of believers live and are awake with Christ, and the souls of the wicked are awake in torment, each awaiting the last day.</p>
             <p>The standing modern challenges are of the same kind. Annihilationism teaches that the wicked are finally destroyed out of existence rather than punished forever, and universalism teaches that every person will at last be saved; both are answered in this study from the words of Christ Himself. Against them stands the popular confusion Randy Alcorn writes against: heaven imagined as an endless, disembodied church service, which is not the heaven of Scripture at all.</p></div>
-        <h2 class="section">Introduction</h2>
+        </details>
+        <details class="drop-sec">
+          <summary><span class="grow"><span class="d-title">Introduction</span><span class="d-sum">This study draws its doctrinal frame from Wayne Grudem&rsquo;s Bible Doctrine and its long look at the new earth from Randy Alcorn&rsquo;s Heaven, broken into seven parts with the Scripture anchors open beside it and a teaching video in every section, as a doorway into their books rather than a replacement for them.</span></span><span class="chev" aria-hidden="true">&#8250;</span></summary>
         <div class="prose"><p>This study is built from two teachers. Wayne Grudem&rsquo;s Bible Doctrine, the condensed edition of his Systematic Theology, supplies the doctrinal frame: what death is, the intermediate state, the resurrection of the body, the final judgment, heaven, and hell, each doctrine gathered from the whole of Scripture and stated carefully. Randy Alcorn&rsquo;s Heaven supplies the study&rsquo;s long look at the new earth: drawing on the same Scriptures, Alcorn argues that the final heaven is this creation redeemed, a physical world of resurrection life, work, culture, and unbroken fellowship with God.</p>
             <p>What this study does with their teaching is simple to state. It takes from their sources and breaks the teaching into seven parts and twenty-one sections, so a reader can take it in piece by piece, with the Scripture anchors open beside it and a teaching video in every section. The words here are a doorway into their argument, not a replacement for it, and where the study summarizes, it says so.</p>
             <p>We recommend the books themselves. A reader who wants the whole argument, with every text weighed and every objection answered, should read Heaven and Bible Doctrine. They are shelved under Resources, at the ministries and booksellers where they are sold.</p></div>
+        </details>
         <h2 class="section">Parts</h2>
         <div id="partsList"></div>
         <div class="page-foot">Burning Wick Ministries &middot; &copy; 2026</div>
