@@ -139,7 +139,7 @@
 
   /* ---------- Teaching sections ---------- */
   .sel-hint { color: var(--faint); font-size: .88rem; line-height: 1.55; margin: 0 0 16px; }
-  .heaven-sec { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+  .heaven-sec { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0; margin-bottom: 14px; }
   .heaven-sec h3 { margin: 0 0 2px; font-size: 1.05rem; }
   .heaven-sec .hs-sub { color: var(--accent); font-size: .9rem; font-weight: 600; margin: 0 0 10px; }
   .heaven-sec p { margin: 0 0 12px; color: #d8d5cd; font-size: .98rem; line-height: 1.7; }
@@ -147,6 +147,13 @@
   .teach-head { display: flex; gap: 12px; align-items: flex-start; }
   .teach-head .grow { flex: 1; min-width: 0; }
   .teach-head h3 { margin: 0 0 2px; }
+  .teach-drop summary { list-style: none; cursor: pointer; padding: 16px; border-radius: var(--radius); }
+  .teach-drop summary::-webkit-details-marker { display: none; }
+  .teach-drop summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .teach-drop .chev { transition: transform .2s ease; align-self: center; }
+  .teach-drop[open ] .chev { transform: rotate(90deg); }
+  .teach-body { padding: 0 16px 16px; }
+  .teach-body .refs-block { margin-bottom: 0; }
   .play-btn {
     flex: 0 0 auto; width: 42px; height: 42px; min-height: 42px; border-radius: 999px;
     background: var(--accent); color: var(--accent-ink);
@@ -685,14 +692,14 @@ function openPart(id) {
   part.anchors.forEach(function (a) { heavenAnchorMap[a.ref] = a; });
   var secs = el("partSections");
   secs.innerHTML = "";
+  var teachHead = document.createElement("h2");
+  teachHead.className = "section";
+  teachHead.textContent = "Teaching";
+  secs.appendChild(teachHead);
   part.teaching.forEach(function (t, i) {
-    var teachHead = document.createElement("h2");
-    teachHead.className = "section";
-    teachHead.textContent = "Teaching";
-    secs.appendChild(teachHead);
-    var sec = document.createElement("div");
-    sec.className = "heaven-sec";
-    var head = document.createElement("div");
+    var sec = document.createElement("details");
+    sec.className = "heaven-sec teach-drop";
+    var head = document.createElement("summary");
     head.className = "teach-head";
     var grow = document.createElement("div");
     grow.className = "grow";
@@ -705,14 +712,24 @@ function openPart(id) {
     grow.appendChild(sub);
     head.appendChild(grow);
     var play = document.createElement("button");
+    play.type = "button";
     play.className = "play-btn teach-play";
     play.setAttribute("data-unit", "heaven-" + part.num + "-" + (i + 1));
     play.setAttribute("aria-label", "Listen to this teaching");
     play.setAttribute("data-play-label", "Listen to this teaching");
     play.innerHTML = '<svg viewBox="0 0 24 24"><path class="ic-play" d="M7 4l13 8-13 8z"/><path class="ic-pause" d="M6 4h4v16H6zM14 4h4v16h-4z" style="display:none"/></svg>';
     if (!recPath(play.getAttribute("data-unit"))) play.style.display = "none";
+    /* A tap on Play plays the recording; it must never toggle the dropdown. */
+    play.addEventListener("click", function (event) { event.preventDefault(); });
     head.appendChild(play);
+    var chev = document.createElement("span");
+    chev.className = "chev";
+    chev.setAttribute("aria-hidden", "true");
+    chev.textContent = "\u203A";
+    head.appendChild(chev);
     sec.appendChild(head);
+    var body = document.createElement("div");
+    body.className = "teach-body";
     /* Teaching paragraphs, segmented into tappable sentences. */
     var key = "heaven-" + part.id + "-" + (i + 1);
     var group = { cite: "Heaven & Hell: Part " + part.num + " - \u00A7" + (i + 1), sents: [], paras: [], anchor: null, start: null, end: null };
@@ -732,7 +749,7 @@ function openPart(id) {
         group.sents.push(span);
       });
       group.paras.push(paraIdxs);
-      sec.appendChild(p);
+      body.appendChild(p);
     });
     selGroups[key] = group;
     selOrder.push(key);
@@ -750,15 +767,10 @@ function openPart(id) {
       (function (vid) {
         vcard.addEventListener("click", function () { window.open("https://www.youtube.com/watch?v=" + vid, "_blank", "noopener"); });
       })(t.video.id);
-      sec.appendChild(vcard);
+      body.appendChild(vcard);
     }
-    secs.appendChild(sec);
     var refs = sectionAnchors(part, i, part.teaching.length);
     if (refs.length) {
-      var refHead = document.createElement("h2");
-      refHead.className = "section";
-      refHead.textContent = "Scriptural References";
-      secs.appendChild(refHead);
       var block = document.createElement("div");
       block.className = "refs-block";
       var line = document.createElement("p");
@@ -780,8 +792,10 @@ function openPart(id) {
       var panels = document.createElement("div");
       panels.className = "href-panels";
       block.appendChild(panels);
-      secs.appendChild(block);
+      body.appendChild(block);
     }
+    sec.appendChild(body);
+    secs.appendChild(sec);
   });
   el("partPrayer").textContent = part.prayer;
   var nb = el("partNextBtn");
@@ -806,7 +820,7 @@ el("partSections").addEventListener("click", function (event) {
     return;
   }
   var tp = event.target.closest(".teach-play");
-  if (tp) { playUnits([tp.getAttribute("data-unit")], tp); return; }
+  if (tp) { event.preventDefault(); playUnits([tp.getAttribute("data-unit")], tp); return; }
   var vp = event.target.closest(".verse-play");
   if (vp) {
     var block0 = vp.closest(".refs-block");
