@@ -1878,6 +1878,9 @@ h2.section{font-size:1.25rem;margin:26px 0 12px;color:var(--gold)}
 <script src="assets/gdoc-data.js"></script>
 <script>
 var BIBLE_BOOKS = [["Genesis","genesis",50],["Exodus","exodus",40],["Leviticus","leviticus",27],["Numbers","numbers",36],["Deuteronomy","deuteronomy",34],["Joshua","joshua",24],["Judges","judges",21],["Ruth","ruth",4],["1 Samuel","1-samuel",31],["2 Samuel","2-samuel",24],["1 Kings","1-kings",22],["2 Kings","2-kings",25],["1 Chronicles","1-chronicles",29],["2 Chronicles","2-chronicles",36],["Ezra","ezra",10],["Nehemiah","nehemiah",13],["Esther","esther",10],["Job","job",42],["Psalms","psalms",150],["Proverbs","proverbs",31],["Ecclesiastes","ecclesiastes",12],["Song of Songs","song-of-songs",8],["Isaiah","isaiah",66],["Jeremiah","jeremiah",52],["Lamentations","lamentations",5],["Ezekiel","ezekiel",48],["Daniel","daniel",12],["Hosea","hosea",14],["Joel","joel",3],["Amos","amos",9],["Obadiah","obadiah",1],["Jonah","jonah",4],["Micah","micah",7],["Nahum","nahum",3],["Habakkuk","habakkuk",3],["Zephaniah","zephaniah",3],["Haggai","haggai",2],["Zechariah","zechariah",14],["Malachi","malachi",4],["Matthew","matthew",28],["Mark","mark",16],["Luke","luke",24],["John","john",21],["Acts","acts",28],["Romans","romans",16],["1 Corinthians","1-corinthians",16],["2 Corinthians","2-corinthians",13],["Galatians","galatians",6],["Ephesians","ephesians",6],["Philippians","philippians",4],["Colossians","colossians",4],["1 Thessalonians","1-thessalonians",5],["2 Thessalonians","2-thessalonians",3],["1 Timothy","1-timothy",6],["2 Timothy","2-timothy",4],["Titus","titus",3],["Philemon","philemon",1],["Hebrews","hebrews",13],["James","james",5],["1 Peter","1-peter",5],["2 Peter","2-peter",3],["1 John","1-john",5],["2 John","2-john",1],["3 John","3-john",1],["Jude","jude",1],["Revelation","revelation",22]];
+
+var BIBLE_EXTRA_ALIASES = { "psalm": "psalms", "song of solomon": "song-of-songs", "acts of the apostles": "acts", "revelation of john": "revelation", "psalms": "psalms" };
+var BIBLE_ABBR = { "gen": "genesis", "exod": "exodus", "lev": "leviticus", "num": "numbers", "deut": "deuteronomy", "josh": "joshua", "judg": "judges", "1 sam": "1-samuel", "2 sam": "2-samuel", "1 chron": "1-chronicles", "2 chron": "2-chronicles", "neh": "nehemiah", "esth": "esther", "ps": "psalms", "pss": "psalms", "prov": "proverbs", "eccl": "ecclesiastes", "song": "song-of-songs", "isa": "isaiah", "jer": "jeremiah", "lam": "lamentations", "ezek": "ezekiel", "dan": "daniel", "hos": "hosea", "obad": "obadiah", "mic": "micah", "nah": "nahum", "hab": "habakkuk", "zeph": "zephaniah", "hag": "haggai", "zech": "zechariah", "mal": "malachi", "matt": "matthew", "rom": "romans", "1 cor": "1-corinthians", "2 cor": "2-corinthians", "gal": "galatians", "eph": "ephesians", "phil": "philippians", "col": "colossians", "1 thess": "1-thessalonians", "2 thess": "2-thessalonians", "1 tim": "1-timothy", "2 tim": "2-timothy", "phlm": "philemon", "heb": "hebrews", "jas": "james", "1 pet": "1-peter", "2 pet": "2-peter", "1 john": "1-john", "2 john": "2-john", "3 john": "3-john", "rev": "revelation" };
 var DOCTRINE = "https://burningwickministries.org/learning-christian-doctrine/";
 var AUDIO_BASE = "https://cdn.jsdelivr.net/gh/CalebWickert/learning-christian-doctrine@audio/";
 var RECORDED = null, RECORDED_PROMISE = null;
@@ -4940,10 +4943,14 @@ var GDOC_DATA = window.GDOC_DATA || { meta: {}, ctx: {} };
         return panel;
       }
 
-/* ---------- verse play: recorded verses only ----------
-   Overrides the app's togglePlayBtn, whose fallback speaks by device
-   voice; here a verse with no Samuel recording simply does not sound,
-   and the shared control stands only when an open verse is recorded. */
+/* ---------- verse play: the primary's own wiring ----------
+   The shared "Listen to the open verses" control stands whenever a
+   verse panel is open (the app's syncVersesPlay, left unmodified).
+   Playback follows the primary: the Samuel verse recordings where
+   they stand for every open panel; where a panel has no recording
+   (the FEC's printed quotes, whose wording differs from the WEB
+   recording, and refs whose recording does not stand yet), the
+   displayed text is read aloud, as the primary reads it. */
 function openVerseUnits(wrap) {
   var units = [], seen = {};
   if (!wrap) return units;
@@ -4963,8 +4970,35 @@ function openVerseUnits(wrap) {
   });
   return units;
 }
+var speechPlay = { btn: null, queue: [] };
+function stopSpeechPlay() {
+  speechPlay.btn = null;
+  speechPlay.queue = [];
+  if (window.speechSynthesis) speechSynthesis.cancel();
+}
+function speakVerseTexts(texts, btn) {
+  if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") { setBtnState(btn, "idle"); return; }
+  stopSpeechPlay();
+  speechPlay.btn = btn;
+  speechPlay.queue = texts.slice();
+  setBtnState(btn, "playing");
+  var step = function () {
+    if (speechPlay.btn !== btn) return;
+    if (!speechPlay.queue.length) { speechPlay.btn = null; setBtnState(btn, "idle"); return; }
+    var u = new SpeechSynthesisUtterance(speechPlay.queue.shift());
+    u.onend = step;
+    u.onerror = step;
+    speechSynthesis.speak(u);
+  };
+  step();
+}
 function togglePlayBtn(btn) {
   if (!btn || !btn.classList.contains("verse-play")) return;
+  if (speechPlay.btn === btn) {
+    stopSpeechPlay();
+    setBtnState(btn, "idle");
+    return;
+  }
   if (audioState.btn === btn && audioEl) {
     if (!audioEl.paused) { audioEl.pause(); setBtnState(btn, "paused"); }
     else { audioEl.play(); setBtnState(btn, "playing"); }
@@ -4973,27 +5007,28 @@ function togglePlayBtn(btn) {
   var wrap = btn.parentElement;
   if (!wrap) return;
   loadManifest().then(function () {
-    var units = openVerseUnits(wrap);
-    if (units.length) playQueue(units, btn);
-    else setBtnState(btn, "idle");
+    var vts = wrap.querySelectorAll(".inline-verse .v-text, [data-entry-ref] .v-text");
+    var chunks = [], vtEls = [];
+    vts.forEach(function (vt) {
+      var t = (vt.textContent || "").replace(/\s+/g, " ").trim();
+      if (t) { chunks.push(t); vtEls.push(vt); }
+    });
+    if (!chunks.length) { setBtnState(btn, "idle"); return; }
+    /* Recordings are resolved with this page's working verse machinery
+       (verseRefForPanel + verseUnitCandidates, the same pair the proof
+       blocks use): the app's verseUnitId expects the primary's parse
+       shape and yields verse-<slug>-undefined in this page. */
+    var units = [], allRecorded = true;
+    vtEls.forEach(function (vt) {
+      var ref = verseRefForPanel(vt);
+      var hit = null;
+      if (ref) verseUnitCandidates(ref).forEach(function (u) { if (!hit && recPath(u)) hit = u; });
+      if (hit) units.push(hit); else allRecorded = false;
+    });
+    if (allRecorded && units.length === chunks.length) { stopSpeechPlay(); playQueue(units, btn); }
+    else speakVerseTexts(chunks, btn);
   });
 }
-var __appSyncVersesPlay = syncVersesPlay;
-syncVersesPlay = function (wrap, isEntry) {
-  __appSyncVersesPlay(wrap, isEntry);
-  if (!wrap) return;
-  var control = null;
-  for (var i = 0; i < wrap.children.length; i++) {
-    if (wrap.children[i].classList && wrap.children[i].classList.contains("verses-play-all")) control = wrap.children[i];
-  }
-  if (!control) return;
-  if (!openVerseUnits(wrap).length) {
-    control.style.display = "none";
-    loadManifest().then(function () {
-      control.style.display = openVerseUnits(wrap).length ? "" : "none";
-    });
-  } else control.style.display = "";
-};
 
 /* ---------- listen bar + study panel wiring, then first render ---------- */
 (function () {
