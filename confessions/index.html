@@ -18,12 +18,19 @@
 :root{--teal:#002034;--gold:#c9a227;--ink:#ece9e2;--mut:#b9b4a8;--card:#0d2f42;--line:#2a4a5e}
 *{box-sizing:border-box}
 body{margin:0;background:var(--teal);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
-.site-strip{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
-.site-strip img{width:40px;height:40px;border-radius:9px}
-.site-strip .sn{font-size:1.15rem;color:var(--gold);letter-spacing:.02em}
-.site-strip a{color:var(--gold);text-decoration:none}
+.site-strip {
+    display: flex; align-items: center; gap: 10px;
+    padding: 4px 2px 14px; margin-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .site-strip a {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--text); text-decoration: none; font-weight: 700; font-size: 1rem;
+  }
+  .site-strip img { width: 34px; height: 34px; border-radius: 9px; display: block; }
+  .site-strip .ss-sub { color: var(--faint); font-size: .82rem; font-weight: 400; display: block; line-height: 1.25; }
 main.wrap{max-width:760px;margin:0 auto;padding:18px 16px 40px}
-.intro-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:22px}
+.intro-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:22px}
 .intro-card h1{margin:0 0 8px;font-size:1.7rem;line-height:1.15}
 .lede{color:#d8d5cd;line-height:1.65;margin:0 0 14px}
 .note-text{border-top:1px solid var(--line);padding-top:12px;color:#d8d5cd;line-height:1.65;margin:0}
@@ -1641,15 +1648,20 @@ h2.section{font-size:1.25rem;margin:26px 0 12px;color:var(--gold)}
 #docListen .play-btn.playing .ic-play, #studyPanel .play-btn.playing .ic-play, .verse-play.playing .ic-play { display: none !important; }
 #docListen .play-btn.playing .ic-pause, #studyPanel .play-btn.playing .ic-pause, .verse-play.playing .ic-pause { display: block !important; }
 #view-collection .prose { margin-bottom: 8px; }
+.intro-card .lede { color: #d8d5cd; font-size: .98rem; margin-bottom: 12px; }
+.intro-card .note-text { border-top: none; padding-top: 0; color: #d8d5cd; font-size: 1rem; line-height: 1.65; margin: 0; }
+.intro-card a { color: var(--accent); font-weight: 600; }
 
 </style>
 </head>
 <body>
-<header class="site-strip">
-<a href="https://burningwickministries.org"><img src="../logo.png" alt="Burning Wick Ministries"></a>
-<a class="sn" href="https://burningwickministries.org">Burning Wick Ministries</a>
-</header>
 <main class="wrap" id="mainEl">
+<div class="site-strip">
+  <a href="/">
+    <img src="https://burningwickministries.org/learning-christian-doctrine/icon-192.png" alt="">
+    <span>Burning Wick Ministries<span class="ss-sub">burningwickministries.org</span></span>
+  </a>
+</div>
 <section class="view active" id="view-docs">
 <div class="intro-card">
 <h1>The Confessions</h1>
@@ -1674,8 +1686,7 @@ h2.section{font-size:1.25rem;margin:26px 0 12px;color:var(--gold)}
 </details>
 <h2 class="section">Filters</h2>
 <div class="filter-stack">
-<div id="docTopicSelect"></div>
-<div id="docResourceSelect"></div>
+<div id="docTraditionSelect"></div>
 </div>
 <h2 class="section">Resources</h2>
 <div id="docList"></div>
@@ -1789,8 +1800,7 @@ h2.section{font-size:1.25rem;margin:26px 0 12px;color:var(--gold)}
           </div>
 
           <div class="doc-pane" id="pane-resources"></div>
-          <p class="sel-hint">In Reading and Breakdown, tap a sentence to select it; tap another sentence to extend the selection, in this section or in another, and every group you select copies with its own citation. Then highlight, copy, save, or note exactly what you selected. Or press and hold to select and copy the words yourself.</p>
-        </section>
+                  </section>
 <section class="view" id="view-fec">
           <div class="doc-sticky">
             <div class="doc-header">
@@ -1809,8 +1819,7 @@ h2.section{font-size:1.25rem;margin:26px 0 12px;color:var(--gold)}
           <div class="doc-pane reading" id="fec-pane-reading"></div>
           <div class="doc-pane" id="fec-pane-breakdown"></div>
           <div class="doc-pane" id="fec-pane-resources"></div>
-          <p class="sel-hint">In Reading and Breakdown, tap a sentence to select it; tap another sentence to extend the selection, in this section or in another, and every group you select copies with its own citation. Then highlight, copy, save, or note exactly what you selected. Or press and hold to select and copy the words yourself.</p>
-        </section>
+                  </section>
 <section class="view" id="view-gdoc">
           <div class="doc-sticky">
             <div class="doc-header">
@@ -1829,8 +1838,7 @@ h2.section{font-size:1.25rem;margin:26px 0 12px;color:var(--gold)}
           <div class="doc-pane reading" id="gdoc-pane-reading"></div>
           <div class="doc-pane" id="gdoc-pane-breakdown"></div>
           <div class="doc-pane" id="gdoc-pane-resources"></div>
-          <p class="sel-hint">In Reading and Breakdown, tap a sentence to select it; tap another sentence to extend the selection, in this section or in another, and every group you select copies with its own citation. Then highlight, copy, save, or note exactly what you selected. Or press and hold to select and copy the words yourself.</p>
-        </section>
+                  </section>
 <section class="view" id="view-reading">
           <button class="back-btn" data-back-btn data-back-default="Studies">&#8249; Studies</button>
           <span class="tag" id="readingKicker">The Confessions</span>
@@ -3131,48 +3139,37 @@ function openLibDoc(id) {
         });
         return b;
       }
-      var docTopicState = { all: true, set: {} };
-      var DOC_TOPICS = {
-        "Statement of Faith": ["trinity", "grace", "justification", "heaven", "hell", "prayer", "church"],
-        "Apostles\u2019 Creed": ["trinity", "church", "heaven", "hell"],
-        "Nicene Creed": ["trinity", "church", "heaven", "hell"],
-        "Athanasian Creed": ["trinity"],
-        "Definition of Chalcedon": ["trinity"],
-        "Luther\u2019s Small Catechism": ["grace", "prayer", "church"],
-        "Augsburg Confession": ["justification", "grace", "church"],
-        "Belgic Confession": ["trinity", "grace", "church", "heaven", "hell"],
-        "Heidelberg Catechism": ["grace", "prayer", "heaven", "church"],
-        "Thirty-Nine Articles": ["justification", "grace", "church"],
-        "Canons of Dort": ["grace", "justification"],
-        "Westminster Confession of Faith": ["trinity", "grace", "justification", "heaven", "hell", "prayer", "church"],
-        "Westminster Shorter Catechism": ["trinity", "grace", "justification", "prayer", "church"],
-        "London Baptist Confession of Faith": ["trinity", "grace", "justification", "heaven", "hell", "prayer", "church"]
-      };
-      function docTopicMatch(d) {
-        if (docTopicState.all) return true;
-        return multiIntersects(docTopicState, DOC_TOPICS[d.title] || []);
+      /* The list's one filter, Tradition, narrowing by the group
+         each document stands under: the Fellowship of Evangelical
+         Churches, the creeds the churches share, and the eight
+         traditions. It filters only; the list itself always keeps
+         its one standing order. */
+      var docTradState = { all: true, set: {} };
+      function docGroup(d) {
+        return d.fec ? "The Fellowship of Evangelical Churches" : docMeta(d).tradition;
       }
-      /* The catalog's second filter, Sort by Resource Type,
-         narrowing by the kind of document: the FEC statement
-         of faith, the creeds the churches share, the
-         confessions, and the catechisms. It filters only; the
-         list itself always keeps its one standing order. */
-      var docResState = { all: true, set: {} };
-      var DOC_RES_ORDER = ["statement", "creeds", "confessions", "catechisms"];
-      var DOC_RES_NAMES = { statement: "Statement of Faith", creeds: "Creeds", confessions: "Confessions", catechisms: "Catechisms" };
-      function docKind(d) {
-        if (d.fec) return "statement";
-        if (!d.tag) return "creeds";
-        if (/Catechism/.test(d.title)) return "catechisms";
-        return "confessions";
+      function docTradOrder() {
+        var seen = {}, found = [];
+        allDocs().forEach(function (d) {
+          var g = docGroup(d);
+          if (!seen[g]) { seen[g] = true; found.push(g); }
+        });
+        var head = ["The Fellowship of Evangelical Churches", "Shared by the churches"].filter(function (g) { return seen[g]; });
+        var rest = found.filter(function (g) { return head.indexOf(g) === -1; }).sort();
+        return head.concat(rest);
       }
-      function docResMatch(d) {
-        if (docResState.all) return true;
-        return !!docResState.set[docKind(d)];
+      function docTradNames() {
+        var names = {};
+        docTradOrder().forEach(function (g) { names[g] = g; });
+        return names;
       }
-      function docResOptionsList() {
-        var opts = [{ value: "all", text: "All resource types" }];
-        DOC_RES_ORDER.forEach(function (k) { opts.push({ value: k, text: DOC_RES_NAMES[k] }); });
+      function docTradMatch(d) {
+        if (docTradState.all) return true;
+        return !!docTradState.set[docGroup(d)];
+      }
+      function docTradOptionsList() {
+        var opts = [{ value: "all", text: "All traditions" }];
+        docTradOrder().forEach(function (g) { opts.push({ value: g, text: g }); });
         return opts;
       }
       function listEmpty(wrap) {
@@ -3183,7 +3180,7 @@ function openLibDoc(id) {
       }
       function renderDocList() {
         var wrap = el("docList"); wrap.innerHTML = "";
-        var docs = allDocs().filter(function (d) { return docTopicMatch(d) && docResMatch(d); });
+        var docs = allDocs().filter(function (d) { return docTradMatch(d); });
         var fecDocs = docs.filter(function (d) { return d.fec; });
         docs = docs.filter(function (d) { return !d.fec; });
         if (fecDocs.length) {
@@ -3215,21 +3212,13 @@ function openLibDoc(id) {
         });
         if (!docs.length && !fecDocs.length) listEmpty(wrap);
       }
-makeDropdown(el("docTopicSelect"), {
-        label: "Sort by Topic",
+makeDropdown(el("docTraditionSelect"), {
+        label: "Tradition",
         multi: true,
-        options: navTopicOptionsList(),
-        valueText: function () { return multiLabel(docTopicState, NAV_TOPIC_ORDER, NAV_TOPIC_NAMES, "All topics"); },
-        isOn: function (v) { return multiIsOn(docTopicState, v); },
-        choose: function (v) { multiChoose(docTopicState, v); renderDocList(); }
-      });
-      makeDropdown(el("docResourceSelect"), {
-        label: "Sort by Resource Type",
-        multi: true,
-        options: docResOptionsList(),
-        valueText: function () { return multiLabel(docResState, DOC_RES_ORDER, DOC_RES_NAMES, "All resource types"); },
-        isOn: function (v) { return multiIsOn(docResState, v); },
-        choose: function (v) { multiChoose(docResState, v); renderDocList(); }
+        options: docTradOptionsList(),
+        valueText: function () { return multiLabel(docTradState, docTradOrder(), docTradNames(), "All traditions"); },
+        isOn: function (v) { return multiIsOn(docTradState, v); },
+        choose: function (v) { multiChoose(docTradState, v); renderDocList(); }
       });
       /* ---- Westminster Confession: all 33 chapters, rendered from the
          Confession's own public domain text and its proof references ---- */
