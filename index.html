@@ -40,37 +40,49 @@
   }
   h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; }
 
-  /* ---------- Header ---------- */
-  .site-header {
-    background: radial-gradient(120% 160% at 50% 0%, var(--teal-2) 0%, var(--teal) 62%);
+  /* ---------- Banner ---------- */
+  .banner {
+    background: radial-gradient(120% 170% at 50% 0%, var(--teal-2) 0%, var(--teal) 65%);
     color: #f2f0ea;
-    padding: 48px 20px 44px;
-    text-align: center;
+    padding: 40px 20px;
   }
-  .site-header .logo {
-    width: 132px; height: 132px;
-    display: block;
-    margin: 0 auto 20px;
+  .banner-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 22px;
   }
-  .site-header h1 {
-    margin: 0 0 10px;
-    font-size: 2.35rem;
+  .banner-icon {
+    width: 88px; height: 88px;
+    flex: 0 0 auto;
+    border-radius: 20px;
+  }
+  .banner-name {
+    margin: 0;
+    font-size: 1.9rem;
     line-height: 1.15;
     letter-spacing: 0.01em;
+    color: var(--gold);
   }
-  .site-header .tagline {
-    margin: 0 auto;
-    max-width: 34em;
-    color: #d8d5cd;
-    font-size: 1.06rem;
+  .banner-socials {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
   }
-  .gold-rule {
-    width: 64px; height: 3px;
-    background: var(--gold);
-    border: 0;
-    border-radius: 2px;
-    margin: 22px auto 0;
+  .banner-socials a {
+    color: #e8e2d2;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(217, 169, 79, 0.55);
+    padding-bottom: 1px;
   }
+  .banner-socials a:hover, .banner-socials a:focus-visible {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+  .banner-socials .dot { color: var(--gold); }
 
   /* ---------- Layout ---------- */
   main {
@@ -92,47 +104,8 @@
     font-size: 1.65rem;
     color: var(--teal);
   }
-
-  /* ---------- About ---------- */
-  .about-name {
-    margin: 0 0 4px;
-    font-size: 1.65rem;
-    color: var(--teal);
-  }
-  .about-lead {
-    margin: 0 0 26px;
-    color: var(--muted);
-    font-size: 1.03rem;
-  }
-  .about-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 26px 26px 10px;
-    margin-bottom: 18px;
-  }
-  .about-card h3 {
-    margin: 0 0 12px;
-    font-size: 1.22rem;
-    color: var(--teal);
-  }
-  .about-card p { margin: 0 0 16px; }
-  .about-card blockquote {
-    margin: 0 0 16px;
-    padding: 4px 0 4px 18px;
-    border-left: 3px solid var(--gold);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.12rem;
-    font-style: italic;
-    color: var(--teal);
-  }
-  .about-card blockquote .bq-ref {
-    display: block;
-    margin-top: 6px;
-    font-size: 0.85rem;
-    font-style: normal;
-    color: var(--muted);
-  }
+  .purpose-text p { margin: 0 0 16px; font-size: 1.03rem; }
+  .purpose-text p:last-child { margin-bottom: 0; }
 
   /* ---------- Link cards ---------- */
   .link-cards { display: grid; gap: 14px; }
@@ -189,49 +162,39 @@
   }
 
   @media (min-width: 720px) {
-    .site-header { padding: 64px 24px 58px; }
-    .site-header .logo { width: 156px; height: 156px; }
-    .site-header h1 { font-size: 2.9rem; }
+    .banner { padding: 52px 24px; }
+    .banner-icon { width: 112px; height: 112px; border-radius: 24px; }
+    .banner-name { font-size: 2.5rem; }
+    .banner-socials { font-size: 1rem; }
     .link-cards { grid-template-columns: 1fr 1fr; }
-    .about-card { padding: 30px 32px 14px; }
   }
 </style>
 </head>
 <body>
 
-<header class="site-header">
-  <img class="logo" src="logo.png" alt="Burning Wick Ministries logo: a dove carrying a gold quill">
-  <h1>Burning Wick Ministries</h1>
-  <p class="tagline">Daily devotionals, confessions, and studies for growing in the faith.</p>
-  <hr class="gold-rule">
+<header class="banner">
+  <div class="banner-inner">
+    <img class="banner-icon" src="https://calebwickert.github.io/learning-christian-doctrine/icon-512.png" alt="Burning Wick Ministries icon: a dove carrying a gold quill">
+    <div class="banner-text">
+      <h1 class="banner-name">Burning Wick Ministries</h1>
+      <nav class="banner-socials" aria-label="Burning Wick Ministries on social media">
+        <a href="https://www.youtube.com/@BurningWickMinistries" target="_blank" rel="noopener">YouTube</a>
+        <span class="dot" aria-hidden="true">&middot;</span>
+        <a href="https://www.instagram.com/burning.wick.ministries/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+  </div>
 </header>
 
 <main>
 
-  <!-- ================= ABOUT ================= -->
-  <section aria-labelledby="about-heading">
-    <p class="section-label">About</p>
-    <h2 class="about-name" id="about-heading">Caleb Wickert</h2>
-    <p class="about-lead">A member of Grace Church in Morton, Illinois. I gathered this page for my own growth in the faith, and I share it in the hope that it will serve my brothers and sisters at Grace Church and in the Fellowship of Evangelical Churches.</p>
-
-    <div class="about-card">
-      <h3>Theological Position</h3>
-      <p>I am a Protestant Christian, and I worship and serve at Grace Church in Morton. Grace Church belongs to the Fellowship of Evangelical Churches, and the Fellowship Articles of Faith stand at the head of the Confessions in this page because that confession is my own church family confession.</p>
-      <p>The teachers and ministries gathered here are ones I have learned from and trust. Inclusion on this page is not necessarily endorsement of everything a teacher or a ministry has written or said, and every teaching here should be tested by Scripture.</p>
-      <p>I am still new in the faith, and I have no seminary training. I built this page largely for my own edification, and I am still learning. If you have a question about anything here, please take it to your elders and mentors, and you are welcome to write to me as well.</p>
-    </div>
-
-    <div class="about-card">
-      <h3>Personal Testimony</h3>
-      <p>I was not looking for God when He called me. He brought me to Grace Church in Morton, and through the preaching of His Word and through Bible studies with His people, He convicted me of my sin and He changed my life.</p>
-      <blockquote>&ldquo;Lord, I believe; help my unbelief.&rdquo;<span class="bq-ref">Mark 9:24</span></blockquote>
-      <p>That prayer has become my own prayer. God has been faithful to show me the truth of His Word, and He continues to teach me to trust Christ and to rest in His grace.</p>
-    </div>
-
-    <div class="about-card">
-      <h3>A Note on This Page</h3>
-      <p>I gathered and arranged the material on this page, and I own none of the content itself. The confessions, the catechisms, and the sermons belong to the church across the centuries, and the modern books and teachings belong to their authors and ministries.</p>
-      <p>This page is offered freely and never for financial gain. It exists purely for the edification of the church of Christ.</p>
+  <!-- ================= PURPOSE ================= -->
+  <section aria-labelledby="purpose-heading">
+    <p class="section-label">Purpose</p>
+    <h2 id="purpose-heading">Purpose and Desire</h2>
+    <div class="purpose-text">
+      <p>Burning Wick Ministries exists to help men and women grow in the faith. It gathers daily devotion drawn from Scripture and from the historic confessions and catechisms of the church, together with studies that open the doctrines of the faith plainly, so that readers may be instructed, encouraged, and established in the truth.</p>
+      <p>The desire of this ministry is that readers would know God truly, hold fast to the gospel of grace, love the Scriptures, and be built up within their local church. Everything gathered here is offered freely for the edification of the church of Christ, and every teaching is to be tested by Scripture.</p>
     </div>
   </section>
 
@@ -243,28 +206,14 @@
       <a class="link-card" href="/learning-christian-doctrine/">
         <span class="grow">
           <span class="lc-title">Learning Christian Doctrine</span>
-          <span class="lc-sub">Confessions and catechisms, historic sermons, and studies for growing in the faith.</span>
-        </span>
-        <span class="chev" aria-hidden="true">&#8250;</span>
-      </a>
-      <a class="link-card" href="https://www.instagram.com/burning.wick.ministries/" target="_blank" rel="noopener">
-        <span class="grow">
-          <span class="lc-title">Daily Devotionals on Instagram</span>
-          <span class="lc-sub">The daily devotional, posted each morning on Instagram.</span>
-        </span>
-        <span class="chev" aria-hidden="true">&#8250;</span>
-      </a>
-      <a class="link-card" href="https://www.youtube.com/@BurningWickMinistries" target="_blank" rel="noopener">
-        <span class="grow">
-          <span class="lc-title">Burning Wick Ministries on YouTube</span>
-          <span class="lc-sub">Videos from Burning Wick Ministries.</span>
+          <span class="lc-sub">The devotional and study site: daily devotion, confessions and catechisms, historic sermons, and studies for growing in the faith.</span>
         </span>
         <span class="chev" aria-hidden="true">&#8250;</span>
       </a>
       <a class="link-card" href="https://gracemorton.org" target="_blank" rel="noopener">
         <span class="grow">
           <span class="lc-title">Grace Church</span>
-          <span class="lc-sub">My church in Morton, Illinois.</span>
+          <span class="lc-sub">Grace Church in Morton, Illinois.</span>
         </span>
         <span class="chev" aria-hidden="true">&#8250;</span>
       </a>
