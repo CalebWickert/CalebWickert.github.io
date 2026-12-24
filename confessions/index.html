@@ -1000,10 +1000,11 @@ h2.section{font-size:1.25rem;margin:26px 0 12px;color:var(--gold)}
 
       .doc-listen {
         display: none; position: fixed; z-index: 45;
-        left: 50%; transform: translateX(-50%);
-        width: min(430px, 100%);
-        bottom: calc(var(--nav-h) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-        padding: 8px 12px; background: rgba(15,15,19,.92); backdrop-filter: blur(8px);
+        left: 0; right: 0;
+        width: 100%;
+        bottom: 0;
+        padding: 8px 12px calc(8px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background: rgba(15,15,19,.92); backdrop-filter: blur(8px);
       }
       .doc-listen.show { display: block; }
 
@@ -1559,7 +1560,8 @@ h2.section{font-size:1.25rem;margin:26px 0 12px;color:var(--gold)}
   @media (min-width: 600px) {
     .column { max-width: 720px; }
     main { padding-left: 24px; padding-right: 24px; }
-    .bottomnav, .doc-listen, .sel-bar { width: min(720px, 100%); }
+    .bottomnav, .sel-bar { width: min(720px, 100%); }
+    .doc-listen { width: 100%; }
     .plan-pager, .dev-pager { width: min(720px, 100%); }
     .sheet { width: min(600px, 100%); }
     .lib-overlay { left: 50%; right: auto; transform: translateX(-50%); width: min(720px, 100%); box-shadow: 0 0 60px rgba(0,0,0,.6); }
@@ -1579,7 +1581,8 @@ h2.section{font-size:1.25rem;margin:26px 0 12px;color:var(--gold)}
   @media (min-width: 1024px) {
     .column { max-width: 1080px; }
     main { padding-left: 32px; padding-right: 32px; }
-    .bottomnav, .doc-listen, .sel-bar { width: min(1080px, 100%); }
+    .bottomnav, .sel-bar { width: min(1080px, 100%); }
+    .doc-listen { width: 100%; }
     .lib-overlay { width: min(1080px, 100%); }
     .books-page-list, .articles-page-list, .podcasts-page-list { grid-template-columns: repeat(3, 1fr); }
     .stat-grid { grid-template-columns: repeat(4, 1fr); }
@@ -1680,6 +1683,13 @@ h2.section{font-size:1.25rem;margin:26px 0 12px;color:var(--gold)}
 #docListen .play-btn.playing .ic-play, #studyPanel .play-btn.playing .ic-play, .verse-play.playing .ic-play, .drop-sec .play-btn.playing .ic-play { display: none !important; }
 #docListen .play-btn.playing .ic-pause, #studyPanel .play-btn.playing .ic-pause, .verse-play.playing .ic-pause, .drop-sec .play-btn.playing .ic-pause { display: block !important; }
 #view-collection .prose { margin-bottom: 8px; }
+/* Prose alignment (Caleb, Dec 23, 2026): the reading prose stands
+   justified, its lines filling to both margins, as the Heaven & Hell
+   solo page's prose stands on his phone. Applied to the study
+   dropdown prose and to every document's Context, Reading, and
+   Breakdown prose (the panes' paragraphs and the breakdown points). */
+.prose p, .point p,
+#pane-reading p, #fec-pane-reading p, #gdoc-pane-reading p { text-align: justify; }
 .intro-card .lede { color: #d8d5cd; font-size: .98rem; margin-bottom: 12px; }
 .intro-card .note-text { border-top: none; padding-top: 0; color: #d8d5cd; font-size: 1rem; line-height: 1.65; margin: 0; }
 .intro-card a { color: var(--accent); font-weight: 600; }
@@ -1821,7 +1831,7 @@ h2.section{font-size:1.25rem;margin:26px 0 12px;color:var(--gold)}
               </ol>
               <div class="listen-bar" data-listen>
                 <button class="play-btn" aria-label="Play proof texts"><svg viewBox="0 0 24 24"><path class="ic-play" d="M7 4l13 8-13 8z"/><path class="ic-pause" d="M6 4h4v16H6zM14 4h4v16h-4z" style="display:none"/></svg></button>
-                <div class="listen-label">Listen to the proof texts<small>Voice: <span class="lv-name">Samuel</span></small></div>
+                <div class="listen-label">Listen to the proof texts</div>
                 <div class="speeds">
                   <button class="speed-btn" data-speed>0.85&times;</button>
                   <button class="speed-btn on" data-speed>1&times;</button>
@@ -1891,7 +1901,7 @@ h2.section{font-size:1.25rem;margin:26px 0 12px;color:var(--gold)}
 <div class="doc-listen" id="docListen">
         <div class="listen-bar" data-listen>
           <button class="play-btn" aria-label="Play chapter"><svg viewBox="0 0 24 24"><path class="ic-play" d="M7 4l13 8-13 8z"/><path class="ic-pause" d="M6 4h4v16H6zM14 4h4v16h-4z" style="display:none"/></svg></button>
-          <div class="listen-label">Listen to <span id="docListenName">Chapter 1</span><small>Voice: <span class="lv-name">Samuel</span></small></div>
+          <div class="listen-label">Listen to <span id="docListenName">Chapter 1</span></div>
           <div class="speeds">
             <button class="speed-btn" data-speed>0.85&times;</button>
             <button class="speed-btn on" data-speed>1&times;</button>
@@ -1915,6 +1925,7 @@ h2.section{font-size:1.25rem;margin:26px 0 12px;color:var(--gold)}
   </div>
 </div>
 <script src="assets/gdoc-data.js"></script>
+<script src="assets/lib-breakdowns.js"></script>
 <script>
 var BIBLE_BOOKS = [["Genesis","genesis",50],["Exodus","exodus",40],["Leviticus","leviticus",27],["Numbers","numbers",36],["Deuteronomy","deuteronomy",34],["Joshua","joshua",24],["Judges","judges",21],["Ruth","ruth",4],["1 Samuel","1-samuel",31],["2 Samuel","2-samuel",24],["1 Kings","1-kings",22],["2 Kings","2-kings",25],["1 Chronicles","1-chronicles",29],["2 Chronicles","2-chronicles",36],["Ezra","ezra",10],["Nehemiah","nehemiah",13],["Esther","esther",10],["Job","job",42],["Psalms","psalms",150],["Proverbs","proverbs",31],["Ecclesiastes","ecclesiastes",12],["Song of Songs","song-of-songs",8],["Isaiah","isaiah",66],["Jeremiah","jeremiah",52],["Lamentations","lamentations",5],["Ezekiel","ezekiel",48],["Daniel","daniel",12],["Hosea","hosea",14],["Joel","joel",3],["Amos","amos",9],["Obadiah","obadiah",1],["Jonah","jonah",4],["Micah","micah",7],["Nahum","nahum",3],["Habakkuk","habakkuk",3],["Zephaniah","zephaniah",3],["Haggai","haggai",2],["Zechariah","zechariah",14],["Malachi","malachi",4],["Matthew","matthew",28],["Mark","mark",16],["Luke","luke",24],["John","john",21],["Acts","acts",28],["Romans","romans",16],["1 Corinthians","1-corinthians",16],["2 Corinthians","2-corinthians",13],["Galatians","galatians",6],["Ephesians","ephesians",6],["Philippians","philippians",4],["Colossians","colossians",4],["1 Thessalonians","1-thessalonians",5],["2 Thessalonians","2-thessalonians",3],["1 Timothy","1-timothy",6],["2 Timothy","2-timothy",4],["Titus","titus",3],["Philemon","philemon",1],["Hebrews","hebrews",13],["James","james",5],["1 Peter","1-peter",5],["2 Peter","2-peter",3],["1 John","1-john",5],["2 John","2-john",1],["3 John","3-john",1],["Jude","jude",1],["Revelation","revelation",22]];
 
@@ -3086,6 +3097,56 @@ function renderLibReading(rd, meta, chunk) {
     });
   }
 }
+/* The library documents' Breakdowns (assets/lib-breakdowns.js): one
+   point per division of the document itself, in the gdoc view's own
+   card form (numbered heading, summary in our words, the division's
+   proof texts from the document's own apparatus). A document with no
+   entry carries no Breakdown tab. */
+function renderLibBreakdown(id, meta) {
+  var bd = el("gdoc-pane-breakdown");
+  bd.innerHTML = "";
+  var pts = (typeof LIB_BD !== "undefined" && LIB_BD[id]) || [];
+  pts.forEach(function (pt, pi) {
+    var point = document.createElement("div");
+    point.className = "point";
+    var h = document.createElement("h3");
+    h.textContent = (pi + 1) + ". " + pt[0];
+    point.appendChild(h);
+    var body = document.createElement("p");
+    body.textContent = pt[1];
+    point.appendChild(body);
+    if (pt[2] && pt[2].length) {
+      var line = document.createElement("p");
+      line.className = "proof-line";
+      var tag = document.createElement("span");
+      tag.className = "proof-tag";
+      tag.textContent = "Proof texts:";
+      line.appendChild(tag);
+      pt[2].forEach(function (ref, ri) {
+        if (ri > 0) line.appendChild(document.createTextNode(", "));
+        var b = document.createElement("button");
+        b.className = "ref-link";
+        b.setAttribute("data-gref", ref);
+        b.textContent = shortRef(ref);
+        line.appendChild(b);
+      });
+      point.appendChild(line);
+      var panel = document.createElement("div");
+      panel.className = "inline-verse";
+      point.appendChild(panel);
+    }
+    bd.appendChild(point);
+    makeSelectable(point, {
+      key: "libbd-" + id + "-" + pi,
+      refLabel: pt[3] + " \u00b7 Breakdown",
+      text: pt[1],
+      cite: pt[3],
+      source: meta.title + " \u00b7 Breakdown",
+      study: "The Confessions",
+      topics: []
+    });
+  });
+}
 function openLibDoc(id) {
   var meta = DOCMETA[id];
   if (!meta) return;
@@ -3094,8 +3155,9 @@ function openLibDoc(id) {
   gdocCurrentTitle = meta.title;
   el("gdocTitle").textContent = meta.title;
   el("gdocLede").textContent = (meta.traditions && meta.traditions[0] ? meta.traditions[0] : "") + " · " + meta.year;
+  var bdPts = (typeof LIB_BD !== "undefined" && LIB_BD[id]) || [];
   var bdTab = document.querySelector('.gdoc-tab[data-gtab="breakdown"]');
-  if (bdTab) bdTab.style.display = "none";
+  if (bdTab) bdTab.style.display = bdPts.length ? "" : "none";
   var ctx = el("gdoc-pane-context");
   ctx.innerHTML = "";
   (meta.contextParas || []).forEach(function (tx) {
@@ -3119,7 +3181,7 @@ function openLibDoc(id) {
   libBtn.addEventListener("click", function () { window.openFullText("assets/confessions/index.html#doc=" + id, meta.title); });
   rs.appendChild(libBtn);
   rs.appendChild(resSourceRow("book", meta.title, "Find this document in print · Amazon", amazonSearch(meta.title, "")));
-  el("gdoc-pane-breakdown").innerHTML = "";
+  renderLibBreakdown(id, meta);
   var rd = el("gdoc-pane-reading");
   rd.innerHTML = "<p>Loading the text…</p>";
   activateGDocTab("context");
@@ -4749,7 +4811,7 @@ var GDOC_DATA = window.GDOC_DATA || { meta: {}, ctx: {} };
           var refs = gdocRefsFromParts(sel);
           if (meta.mode === "creed-apostles") {
             var spiritAt = rows.length - 1;
-            for (var ri = 1; ri < rows.length; ri++) if (/Holy (Ghost|Spirit)/.test(rows[ri])) { spiritAt = ri; break; }
+            for (var ri = 1; ri < rows.length; ri++) if (/^\s*I believe in the Holy (Ghost|Spirit)/.test(rows[ri])) { spiritAt = ri; break; }
             var groups = [[rows[0]], rows.slice(1, spiritAt), rows.slice(spiritAt)];
             groups.forEach(function (g) { if (g.length) push({ heading: meta.title, t: "", group: meta.title, lead: null, paras: g, refs: refs }); });
           } else {
@@ -5338,6 +5400,21 @@ function togglePlayBtn(btn) {
          rendered, one per reading unit standing in the pane. */
       function gdocUnitIds() {
         var id = (typeof gdocCurrentId !== "undefined") ? gdocCurrentId : null;
+        if (!id && typeof libCurrentId !== "undefined" && libCurrentId) {
+          /* A library document's Breakdown points carry their future
+             recordings under solo-<id>-breakdown-NNN, one per point.
+             Until a recording stands, the bar stays hidden by the
+             manifest check in refreshBar, exactly as for any pane
+             without recordings. Other library panes speak nothing. */
+          var libView = el("view-gdoc");
+          var libPane = libView ? libView.querySelector(".doc-pane.active") : null;
+          if (libPane && libPane.id === "gdoc-pane-breakdown" && typeof LIB_BD !== "undefined" && LIB_BD[libCurrentId]) {
+            var lIds = [];
+            for (var li = 1; li <= LIB_BD[libCurrentId].length; li++) lIds.push("solo-" + libCurrentId + "-breakdown-" + pad3(li));
+            return lIds;
+          }
+          return null;
+        }
         if (!id || typeof GDOC_DATA === "undefined" || !GDOC_DATA.meta[id]) return null;
         var meta = GDOC_DATA.meta[id];
         var gdocView = el("view-gdoc");
