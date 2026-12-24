@@ -1683,13 +1683,30 @@ h2.section{font-size:1.25rem;margin:26px 0 12px;color:var(--gold)}
 #docListen .play-btn.playing .ic-play, #studyPanel .play-btn.playing .ic-play, .verse-play.playing .ic-play, .drop-sec .play-btn.playing .ic-play { display: none !important; }
 #docListen .play-btn.playing .ic-pause, #studyPanel .play-btn.playing .ic-pause, .verse-play.playing .ic-pause, .drop-sec .play-btn.playing .ic-pause { display: block !important; }
 #view-collection .prose { margin-bottom: 8px; }
-/* Prose alignment (Caleb, Dec 23, 2026): the reading prose stands
-   justified, its lines filling to both margins, as the Heaven & Hell
-   solo page's prose stands on his phone. Applied to the study
-   dropdown prose and to every document's Context, Reading, and
-   Breakdown prose (the panes' paragraphs and the breakdown points). */
-.prose p, .point p,
-#pane-reading p, #fec-pane-reading p, #gdoc-pane-reading p { text-align: justify; }
+/* ---------- Typographic standardization (Dec 23, 2026) ----------
+   One size, color, weight, and style per kind of text, page wide;
+   the full plan stands in the build's state record (Step 13).
+   Prose alignment: the Heaven & Hell treatment. An earlier pass
+   justified this prose; Caleb's correction (Dec 23, 2026) records
+   that the justification stretched word spacing badly, and the
+   Heaven & Hell page in fact declares no justification at all: its
+   prose stands left aligned with even spacing. No justification
+   anywhere on this page. The study prose inset is a single 16px
+   (the drop body), matching Heaven & Hell. */
+.prose p, .point p, #pane-reading p, #fec-pane-reading p, #gdoc-pane-reading p, .proof-line { text-align: left; }
+.drop-sec .prose { padding: 0 0 16px; }
+/* Scripture, one universal style wherever it is quoted: the verse
+   presentation (Georgia italic 1.05rem/1.65, gold bar, gold ref). */
+.fec-quote { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 1.05rem; line-height: 1.65; }
+.verse-panel .v-text { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 1.05rem; line-height: 1.65; }
+.inline-verse .v-note, .verse-panel .v-note { font-size: .92rem; }
+.proof-line { line-height: 1.65; }
+/* Functional notes: small note size, set apart by a soft gradient
+   divider above and below, subtle against the dark ground. */
+.func-note { font-size: .92rem; color: var(--muted); line-height: 1.55; }
+.func-note::before, .func-note::after { content: ""; display: block; height: 1px; background: linear-gradient(90deg, transparent, rgba(216, 213, 205, .30), transparent); }
+.func-note::before { margin-bottom: 10px; }
+.func-note::after { margin-top: 10px; }
 .intro-card .lede { color: #d8d5cd; font-size: .98rem; margin-bottom: 12px; }
 .intro-card .note-text { border-top: none; padding-top: 0; color: #d8d5cd; font-size: 1rem; line-height: 1.65; margin: 0; }
 .intro-card a { color: var(--accent); font-weight: 600; }
@@ -3172,7 +3189,7 @@ function openLibDoc(id) {
   rh.textContent = "Resources";
   rs.appendChild(rh);
   var note = document.createElement("p");
-  note.className = "lede";
+  note.className = "lede func-note";
   note.textContent = "The full text of " + meta.title + " stands in the Reading tab. The full text library carries this document with its complete apparatus of proof texts.";
   rs.appendChild(note);
   var libBtn = document.createElement("button");
@@ -3567,21 +3584,70 @@ makeDropdown(el("docTraditionSelect"), {
         h.textContent = text;
         return h;
       }
-      /* Per unit resources stand grouped by kind: Books under their
-         own heading, then Articles, Podcasts, and Videos, each kind
-         present only when the unit has an item of that kind. */
+      /* Standing solo-page Sources pattern (Dec 23, 2026): per unit
+         resources stand in dropdowns by kind, closed by default:
+         Books, Articles, then Videos, with podcasts folded into
+         Videos. Each kind stands only when the unit has an item of
+         that kind, and a dropdown's summary line only names the
+         kind it holds. */
+
+      /* Card text fit pass (the primary's treatment, Dec 23, 2026):
+         card titles and labels shrink to fit their card rather than
+         wrapping or running past its edge. */
+      var CARD_TEXT_SELECTOR = ".book-card .b-title, .book-card .b-author, .book-card .source-label, .row-item .r-title, .row-item .r-sub, .row-item .source-label, .source-row .source-label, .source-row .r-title, .src-row .r-title, .src-row .source-label";
+      var CARD_FIT_FLOOR = 9;
+      function fitCardTextEl(elm) {
+        if (!elm || !elm.clientWidth) return;
+        if (!elm.dataset.fitBase) {
+          var fs = parseFloat(window.getComputedStyle(elm).fontSize);
+          if (!fs) return;
+          elm.dataset.fitBase = String(fs);
+        }
+        var size = parseFloat(elm.dataset.fitBase);
+        elm.style.fontSize = size + "px";
+        var guard = 0;
+        while (elm.scrollWidth > elm.clientWidth + 1 && size > CARD_FIT_FLOOR && guard < 60) {
+          size -= 0.5;
+          elm.style.fontSize = size + "px";
+          guard++;
+        }
+      }
+      function fitCardText() {
+        document.querySelectorAll(CARD_TEXT_SELECTOR).forEach(fitCardTextEl);
+      }
+      new MutationObserver(function () { fitCardText(); }).observe(document.body, { childList: true, subtree: true });
+      window.addEventListener("resize", fitCardText);
+      requestAnimationFrame(fitCardText);
       function appendResItemsGrouped(wrap, items) {
         var groups = [
           { head: "Books", test: function (it) { return it.type === "book"; } },
           { head: "Articles", test: function (it) { return it.type === "media" && it.kind === "Article"; } },
-          { head: "Podcasts", test: function (it) { return it.type === "media" && it.kind === "Podcast"; } },
-          { head: "Videos", test: function (it) { return it.type === "media" && it.kind === "Video"; } }
+          { head: "Videos", test: function (it) { return it.type === "media" && (it.kind === "Video" || it.kind === "Podcast"); } }
         ];
         groups.forEach(function (g) {
           var mine = (items || []).filter(g.test);
           if (!mine.length) return;
-          wrap.appendChild(resKindHead(g.head));
-          appendResItems(wrap, mine);
+          var det = document.createElement("details");
+          det.className = "drop-sec res-kind-drop";
+          var sum = document.createElement("summary");
+          sum.className = "drop-sum";
+          var txt = document.createElement("span");
+          txt.className = "drop-txt";
+          var t = document.createElement("span");
+          t.className = "d-title";
+          t.textContent = g.head;
+          txt.appendChild(t);
+          sum.appendChild(txt);
+          var ch = document.createElement("span");
+          ch.className = "chev";
+          ch.textContent = "\u25BE";
+          sum.appendChild(ch);
+          det.appendChild(sum);
+          var body = document.createElement("div");
+          body.className = "drop-body";
+          appendResItems(body, mine);
+          det.appendChild(body);
+          wrap.appendChild(det);
         });
       }
       /* Macpherson's book is a purchasable book, so it is shelved
@@ -3605,7 +3671,8 @@ function bookCardEl(b, dismissible) {
         if (b.cover) {
           var cov = btn.querySelector(".book-cover");
           cov.classList.add("has-img");
-          cov.innerHTML = '<img src="' + b.cover + '" alt="">';
+          var covSrc = b.cover.indexOf("assets/covers/") === 0 ? "https://burningwickministries.org/learning-christian-doctrine/" + b.cover : b.cover;
+          cov.innerHTML = '<img src="' + covSrc + '" alt="">';
         } else {
           btn.querySelector(".book-cover span").textContent = b.title;
         }
@@ -3729,11 +3796,6 @@ function bookCardEl(b, dismissible) {
               topics: (fecTopicsByArticle[ai] || []).slice()
             });
           });
-          if (ai < FEC_ARTICLES.length - 1) {
-            (function (nextAi) {
-              rd.appendChild(makeNextBtn(FEC_ARTICLES[nextAi].a + " \u203A", "Next article, " + FEC_ARTICLES[nextAi].a, function () { scrollToFecArticle("reading", nextAi); }));
-            })(ai + 1);
-          }
         });
         var end = document.createElement("p");
         end.className = "fec-see";
@@ -3796,11 +3858,6 @@ function bookCardEl(b, dismissible) {
               topics: (fecTopicsByArticle[ai] || []).slice()
             });
           });
-          if (ai < FEC_ARTICLES.length - 1) {
-            (function (nextAi) {
-              bd.appendChild(makeNextBtn(FEC_ARTICLES[nextAi].a + " \u203A", "Next article, " + FEC_ARTICLES[nextAi].a, function () { scrollToFecArticle("breakdown", nextAi); }));
-            })(ai + 1);
-          }
         });
         var rp = el("fec-pane-resources");
         rp.innerHTML = "";
@@ -3824,10 +3881,10 @@ function bookCardEl(b, dismissible) {
         ]);
         rp.appendChild(resHead("About the Fellowship Articles of Faith"));
         rp.appendChild(resNote("Resources on the Articles and the Fellowship as a whole, for any article you are reading."));
-        rp.appendChild(resMediaRow("Article", "Our Beliefs, Fellowship of Evangelical Churches", "The Fellowship's own presentation of its beliefs, at fecministries.org", "https://fecministries.org/", null, ""));
-        rp.appendChild(resMediaRow("Article", "Grace Church, Statement of Faith", "Grace Church in Morton confesses these Articles; read the church's own statement at gracemorton.org", "https://gracemorton.org/about-us", null, ""));
-        appendResItems(rp, [
-          { type: "book", book: { title: "Creeds, Confessions, and Catechisms", author: "Edited by Chad Van Dixhoorn", source: "Available at Amazon", topic: "The Church", url: "https://www.amazon.com/dp/1433579871" } }
+        appendResItemsGrouped(rp, [
+          { type: "media", kind: "Article", title: "Our Beliefs, Fellowship of Evangelical Churches", sub: "The Fellowship's own presentation of its beliefs, at fecministries.org", url: "https://fecministries.org/" },
+          { type: "media", kind: "Article", title: "Grace Church, Statement of Faith", sub: "Grace Church in Morton confesses these Articles; read the church's own statement at gracemorton.org", url: "https://gracemorton.org/about-us" },
+          { type: "book", book: { title: "Creeds, Confessions, and Catechisms", author: "Edited by Chad Van Dixhoorn", source: "Available at Amazon", topic: "The Church", cover: "assets/covers/creeds-confessions-and-catechisms.jpg", url: "https://www.amazon.com/dp/1433579871" } }
         ]);
         fecBuilt = true;
       }
@@ -4085,7 +4142,7 @@ function bookCardEl(b, dismissible) {
       };
       var WCF_ABOUT_RES = [
         { type: "book", book: { title: "Confessing the Faith", author: "Chad Van Dixhoorn", source: "Available at Amazon", topic: "The Church", url: "https://www.amazon.com/dp/1848714041" } },
-        { type: "book", book: { title: "Creeds, Confessions, and Catechisms", author: "Edited by Chad Van Dixhoorn", source: "Available at Amazon", topic: "The Church", url: "https://www.amazon.com/dp/1433579871" } },
+        { type: "book", book: { title: "Creeds, Confessions, and Catechisms", author: "Edited by Chad Van Dixhoorn", source: "Available at Amazon", topic: "The Church", cover: "assets/covers/creeds-confessions-and-catechisms.jpg", url: "https://www.amazon.com/dp/1433579871" } },
         { type: "media", kind: "Podcast", title: "Renewing Your Mind: The Westminster Confession", sub: "Ligonier Ministries", url: "https://renewingyourmind.org/" }
       ];
       /* ---- Sources of the Westminster Confession, standing for every
@@ -4121,7 +4178,7 @@ function bookCardEl(b, dismissible) {
         }
         rp.appendChild(resHead("About the Westminster Confession of Faith"));
         rp.appendChild(resNote("Resources on the Confession as a whole, whichever chapter you are reading."));
-        appendResItems(rp, WCF_ABOUT_RES);
+        appendResItemsGrouped(rp, WCF_ABOUT_RES);
       }
       function renderChapter(n) {
         stopSpeaking();
@@ -4280,7 +4337,7 @@ function bookCardEl(b, dismissible) {
         ]);
         rp.appendChild(resHead("About the Westminster Confession of Faith"));
         rp.appendChild(resNote("Resources on the Confession as a whole, whichever chapter you are reading."));
-        appendResItems(rp, WCF_ABOUT_RES);
+        appendResItemsGrouped(rp, WCF_ABOUT_RES);
       }
       function renderIntro() {
         stopSpeaking();
@@ -4410,6 +4467,7 @@ function bookCardEl(b, dismissible) {
          own teaching text, each section with its embedded video ---- */
       var currentDocTab = "context";
       function activateDocTab(name) {
+    window.scrollTo(0, 0);
         stopSpeaking();
         currentDocTab = name;
         /* Scoped to the Westminster view: this switcher once swept
@@ -4653,7 +4711,7 @@ function renderStudyHomes() {
         if (dr && !dr.children.length) {
           dr.appendChild(resHead("About the Confessions"));
           dr.appendChild(resNote("Resources on the confessions and catechisms as a whole, whichever document you are reading."));
-          appendResItems(dr, WCF_ABOUT_RES);
+          appendResItemsGrouped(dr, WCF_ABOUT_RES);
         }
         var pr = el("preachingResources");
         if (pr && !pr.children.length) {
@@ -4701,7 +4759,6 @@ function renderStudyHomes() {
         var back = el("libBack");
         if (back) back.addEventListener("click", closeLib);
         var libs = [
-          { host: "docsResources", path: "assets/confessions/index.html", name: "The Confessions, complete texts", label: "Open the complete Confessions library: every document in full" },
           { host: "preachingResources", path: "assets/sermons/index.html", name: "Historical Preaching, complete texts", label: "Open the complete sermon library: 69 sermons in full" },
           { host: "heresyResources", path: "assets/heresy/index.html", name: "Understanding Heresy, complete entries", label: "Open Understanding Heresy in full, with the councils" },
           { host: "fathersResources", path: "assets/fathers/index.html", name: "The Church Fathers, complete entries", label: "Open the Church Fathers in full, with their writings" },
@@ -4841,6 +4898,7 @@ var GDOC_DATA = window.GDOC_DATA || { meta: {}, ctx: {} };
         return units;
       }
       function activateGDocTab(name) {
+    window.scrollTo(0, 0);
         var tabs = document.querySelectorAll(".gdoc-tab");
         for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle("on", tabs[i].getAttribute("data-gtab") === name);
         ["context", "reading", "breakdown", "resources"].forEach(function (n) {
@@ -4958,7 +5016,7 @@ var GDOC_DATA = window.GDOC_DATA || { meta: {}, ctx: {} };
           rh.textContent = "Resources";
           rs.appendChild(rh);
           var note = document.createElement("p");
-          note.className = "lede";
+          note.className = "lede func-note";
           note.textContent = "The full text of " + meta.title + " stands in the Reading tab. The full text library carries this document with its complete apparatus of proof texts.";
           rs.appendChild(note);
           var libBtn = document.createElement("button");
